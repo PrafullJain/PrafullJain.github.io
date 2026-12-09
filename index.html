@@ -58,8 +58,22 @@
         .navbar .nav-item.active .nav-link, .navbar .nav-link:hover { color: var(--accent) !important; }
 
         /* Hero */
-        .hero-area-bg { background: radial-gradient(900px 500px at 80% 20%, rgba(27,150,255,.18), transparent 60%), radial-gradient(700px 400px at 10% 90%, rgba(0,210,255,.10), transparent 60%), var(--bg) !important; }
-        .hero-area-bg .overlay { background: transparent !important; }
+        .hero-area-bg { position: relative; overflow: hidden; background: url('https://images.squarespace-cdn.com/content/v1/6359e5553e68a253cb17dfe7/e5300f79-6ff0-475f-bfb7-79cc5d18dade/header+2040+x+1000.jpg') repeat-x 0 0 / auto 100% !important; animation: heroSlide 60s linear infinite !important; }
+        @keyframes heroSlide { from { background-position: 0 0; } to { background-position: -2040px 0; } }
+        #hero-area .overlay { opacity: 1 !important; background: linear-gradient(180deg, rgba(7,8,11,.60) 0%, rgba(7,8,11,.50) 45%, rgba(7,8,11,.90) 100%), radial-gradient(900px 500px at 80% 20%, rgba(27,150,255,.20), transparent 60%) !important; }
+        #hero-area .container { position: relative; z-index: 1; }
+        @media (prefers-reduced-motion: reduce) { .hero-area-bg { animation: none !important; } }
+
+        /* Hero text spacing */
+        #hero-area .contents { padding: 150px 0 90px !important; }
+        #hero-area .contents h5 { color: var(--accent2) !important; font-size: 40px !important; margin-bottom: 4px; }
+        .hero-info { max-width: 820px; margin: 0 auto 26px; font-family: inherit; }
+        .hero-info p { margin: 0 0 14px !important; line-height: 1.6 !important; color: #c3ccd8 !important; font-family: 'Source Sans Pro', 'Segoe UI', Roboto, sans-serif !important; }
+        .hero-role { font-size: 24px !important; font-weight: 600 !important; color: #fff !important; }
+        .hero-certs { font-size: 16px !important; }
+        .hero-certs strong { color: var(--accent2); }
+        .hero-tags { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; }
+        .hero-tags span { padding: 6px 14px; border-radius: 999px; background: rgba(27,150,255,.12); border: 1px solid rgba(27,150,255,.45); color: #e6edf5; font-size: 14px; font-weight: 600; }
         .hero-area-bg .contents p, .hero-area-bg .script-font { color: #c3ccd8 !important; }
         .head-title { background: linear-gradient(90deg, #fff, #8fd0ff); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; }
 
@@ -114,6 +128,44 @@
         .cert-text-badge { border-color: #232835; }
         .trailhead-stats span { color: #3ddc97; }
         .trailhead-stats label { color: var(--muted) !important; }
+
+        /* Keep 3D photos rectangular (override template image rules) */
+        .photo-3d img, #about .photo-3d img, .hero-area-bg .photo-3d img {
+            border-radius: 22px !important; width: 100% !important; height: 100% !important;
+            max-width: none !important; object-fit: cover !important; object-position: center top !important;
+            margin: 0 !important; padding: 0 !important; border: 0 !important; clip-path: none !important;
+        }
+        #about .photo-3d-wrap { margin-top: 10px; }
+
+        /* Contact */
+        .pj-contact { background: radial-gradient(800px 360px at 50% 0%, rgba(27,150,255,.14), transparent 70%), var(--bg) !important; padding: 100px 0 90px; border-top: 1px solid var(--line); }
+        .pj-contact-head { text-align: center; max-width: 640px; margin: 0 auto 44px; }
+        .pj-eyebrow { display: inline-block; font-size: 13px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: var(--accent2); margin-bottom: 10px; }
+        .pj-contact-head h2 { font-size: 40px; font-weight: 800; margin-bottom: 12px; text-transform: none; }
+        .pj-contact-head p { color: var(--muted) !important; font-size: 17px; }
+        .pj-contact-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+        .pj-contact-card { display: flex; align-items: center; gap: 16px; padding: 22px 22px; border-radius: 16px; background: var(--card); border: 1px solid var(--line); color: #fff !important; text-decoration: none !important; transition: transform .2s, border-color .2s, box-shadow .2s; min-width: 0; }
+        .pj-contact-card:hover { transform: translateY(-4px); border-color: rgba(27,150,255,.6); box-shadow: 0 16px 40px rgba(27,150,255,.15); }
+        .pj-ic { flex: none; width: 52px; height: 52px; border-radius: 14px; display: grid; place-items: center; background: linear-gradient(135deg, #0176d3, #1b96ff); font-size: 22px; color: #fff; }
+        .pj-ic i { color: #fff !important; }
+        .pj-ic-img { background: #fff; padding: 6px; }
+        .pj-ic-img img { width: 100%; height: 100%; object-fit: contain; }
+        .pj-txt { flex: 1; min-width: 0; font-size: 15px; font-weight: 600; color: #e6edf5; overflow-wrap: anywhere; line-height: 1.35; }
+        .pj-txt small { display: block; font-size: 12px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); margin-bottom: 3px; }
+        .pj-arrow { color: var(--accent); font-size: 20px; transition: transform .2s; }
+        .pj-contact-card:hover .pj-arrow { transform: translateX(4px); }
+        @media (max-width: 991px) { .pj-contact-grid { grid-template-columns: 1fr; max-width: 520px; margin: 0 auto; } .pj-contact-head h2 { font-size: 32px; } }
+
+        /* About details box */
+        .profile-wrapper .about-profile { padding: 22px 28px !important; margin: 24px 0 28px !important; }
+        .about-profile .admin-profile { margin: 0; padding: 0; list-style: none; }
+        .about-profile .admin-profile li { display: flex; align-items: baseline; padding: 10px 0; border-bottom: 1px solid var(--line); }
+        .about-profile .admin-profile li:last-child { border-bottom: 0; }
+        .about-profile .pro-title { flex: 0 0 150px; width: 150px !important; margin: 0 !important; color: #fff !important; }
+        .about-profile .pro-title:after { left: auto !important; right: 18px; color: var(--muted) !important; }
+        .about-profile .pro-detail { flex: 1; min-width: 0; overflow-wrap: anywhere; }
+        @media (max-width: 575px) { .about-profile .pro-title { flex-basis: 120px; width: 120px !important; } .profile-wrapper .about-profile { padding: 16px 18px !important; } }
+        .profile-wrapper .btn { margin: 0 12px 12px 0; }
     </style>
 </head>
 
@@ -186,14 +238,11 @@
                                     <div class="chip3d c2"><span>&#9733;</span> Agentblazer Legend '26</div>
                                 </div>
                             </div>
-                            <p class="script-font wow fadeInUp" data-wow-delay="0.8s">Senior Salesforce Developer at Cloud for Good
-                                <br />
-                                <br /> 12x Salesforce Certified (Application Architect, Administrator, Platform Developer I &amp; II, Platform App Builder, Associate, Data Architect, Sharing and Visibility Designer, AI Associate, Agentforce Specialist, Education Cloud Consultant &amp; Slack Consultant)
-                                <br />
-                                <br /> Trailhead All Star Ranger &amp; Agentblazer Legend '26
-                                <br />
-                                <br /> Copado Fundamentals I &amp; II Certified
-                            </p>
+                            <div class="hero-info wow fadeInUp" data-wow-delay="0.8s">
+                                <p class="hero-role">Senior Salesforce Developer at Cloud for Good</p>
+                                <p class="hero-certs"><strong>12x Salesforce Certified</strong> &middot; Application Architect, Administrator, Platform Developer I &amp; II, Platform App Builder, Associate, Data Architect, Sharing and Visibility Designer, AI Associate, Agentforce Specialist, Education Cloud Consultant and Slack Consultant</p>
+                                <p class="hero-tags"><span>Trailhead All Star Ranger</span><span>Agentblazer Legend '26</span><span>Copado Fundamentals I &amp; II</span></p>
+                            </div>
                             <ul class="social-icon wow fadeInUp" data-wow-delay="1.0s">
                                 <li>
                                     <a class="linkedin" href="https://www.linkedin.com/in/prafull-j-58b278151/" target="_blank" rel="noopener" title="LinkedIn">
@@ -260,10 +309,6 @@
                                 <li>
                                     <span class="pro-title"> E-mail </span>
                                     <span class="pro-detail"><a href="mailto:prafulljaincp@gmail.com">prafulljaincp@gmail.com</a></span>
-                                </li>
-                                <li>
-                                    <span class="pro-title"> LinkedIn </span>
-                                    <span class="pro-detail"><a href="https://www.linkedin.com/in/prafull-j-58b278151/" target="_blank" rel="noopener">prafull-j-58b278151</a></span>
                                 </li>
                                 <li>
                                     <span class="pro-title"> Organization </span>
@@ -1092,34 +1137,29 @@
     </section>
     <!-- Portfolio Section Ends -->
     <!-- Contact Section Start -->
-    <section id="contact" class="section-padding">
-        <div class="contact-form">
-            <div class="container">
-                <div class="row contact-form-area wow fadeInUp" data-wow-delay="0.4s">
-                    <div class="col-md-12 col-lg-12 col-sm-12">
-                        <div class="footer-right-area wow fadeIn">
-                            <h2>Get in touch with me</h2>
-                            <div class="footer-right-contact">
-                                <div class="single-contact">
-                                    <div class="contact-icon">
-                                        <i class="fa fa-envelope"></i>
-                                    </div>
-                                    <p>
-                                        <a href="mailto:prafulljaincp@gmail.com">prafulljaincp@gmail.com</a>
-                                    </p>
-                                </div>
-                                <div class="single-contact">
-                                    <div class="contact-icon">
-                                        <i class="fa fa-linkedin"></i>
-                                    </div>
-                                    <p>
-                                        <a href="https://www.linkedin.com/in/prafull-j-58b278151/" target="_blank" rel="noopener">linkedin.com/in/prafull-j-58b278151</a>
-                                    </p>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
+    <section id="contact" class="pj-contact">
+        <div class="container">
+            <div class="pj-contact-head wow fadeInUp" data-wow-delay="0.2s">
+                <span class="pj-eyebrow">Contact</span>
+                <h2>Let's work together</h2>
+                <p>Open to conversations about Salesforce development, industry cloud implementations and community collaboration.</p>
+            </div>
+            <div class="pj-contact-grid wow fadeInUp" data-wow-delay="0.4s">
+                <a class="pj-contact-card" href="mailto:prafulljaincp@gmail.com">
+                    <span class="pj-ic"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 6-10 7L2 6"/></svg></span>
+                    <span class="pj-txt"><small>Email</small>prafulljaincp@gmail.com</span>
+                    <span class="pj-arrow">&rarr;</span>
+                </a>
+                <a class="pj-contact-card" href="https://www.linkedin.com/in/prafull-j-58b278151/" target="_blank" rel="noopener">
+                    <span class="pj-ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="#fff"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13zM7.12 20.45H3.56V9h3.56v11.45z"/></svg></span>
+                    <span class="pj-txt"><small>LinkedIn</small>View LinkedIn Profile</span>
+                    <span class="pj-arrow">&rarr;</span>
+                </a>
+                <a class="pj-contact-card" href="https://www.salesforce.com/trailblazer/prafull2299" target="_blank" rel="noopener">
+                    <span class="pj-ic pj-ic-img"><img src="assets/img/gallery/trailhead.png" alt=""></span>
+                    <span class="pj-txt"><small>Trailblazer</small>View Trailblazer Profile</span>
+                    <span class="pj-arrow">&rarr;</span>
+                </a>
             </div>
         </div>
     </section>
