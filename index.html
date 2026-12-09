@@ -1,1219 +1,468 @@
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
-    <!-- Required meta tags -->
-    <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
-    <title>Prafull Jain</title>
-    <!-- Bootstrap CSS -->
-    <link rel="stylesheet" type="text/css" href="assets/css/bootstrap.min.css">
-    <!-- Fonts -->
-    <link rel="stylesheet" type="text/cssF" href="assets/fonts/font-awesome.min.css">
-    <!-- Icon -->
-    <link rel="stylesheet" type="text/css" href="assets/fonts/simple-line-icons.css">
-    <!-- Slicknav -->
-    <link rel="stylesheet" type="text/css" href="assets/css/slicknav.css">
-    <!-- Nivo Lightbox -->
-    <link rel="stylesheet" type="text/css" href="assets/css/nivo-lightbox.css">
-    <!-- Animate -->
-    <link rel="stylesheet" type="text/css" href="assets/css/animate.css">
-    <!-- Main Style -->
-    <link rel="stylesheet" type="text/css" href="assets/css/main.css">
-    <!-- Responsive Style -->
-    <link rel="stylesheet" type="text/css" href="assets/css/responsive.css">
-    <link rel="icon" href="assets/img/Favicon.ico">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Prafull Jain | Senior Salesforce Developer</title>
+<meta name="description" content="Prafull Jain – Senior Salesforce Developer at Cloud for Good. 7 years of Salesforce experience across Education Cloud, Financial Services Cloud, Public Sector Solutions, Service, Sales and Experience Cloud.">
+<meta property="og:title" content="Prafull Jain | Senior Salesforce Developer">
+<meta property="og:description" content="Salesforce Developer specializing in Education Cloud, Financial Services Cloud and Public Sector Solutions.">
+<meta property="og:url" content="https://prafulljain.github.io/">
+<link rel="icon" href="assets/img/Favicon.ico">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --navy:#032d60; --blue:#0176d3; --blue-dk:#014486; --sky:#e8f4fd; --teal:#06a59a;
+  --ink:#181818; --muted:#5c6b7a; --line:#e3e8ef; --bg:#f7f9fb; --card:#fff;
+  --radius:14px; --shadow:0 6px 24px rgba(3,45,96,.08);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,sans-serif;color:var(--ink);background:var(--bg);line-height:1.6;font-size:16px}
+a{color:var(--blue);text-decoration:none}
+a:hover{text-decoration:underline}
+img{max-width:100%;display:block}
+.wrap{max-width:1140px;margin:0 auto;padding:0 24px}
+section{padding:88px 0}
+.eyebrow{font-size:13px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--blue)}
+h2.title{font-size:clamp(28px,3.4vw,38px);font-weight:800;color:var(--navy);margin:6px 0 14px;line-height:1.2}
+.lead{color:var(--muted);max-width:720px;font-size:17px}
+
+/* Nav */
+header{position:fixed;inset:0 0 auto 0;z-index:50;background:rgba(255,255,255,.92);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.nav{display:flex;align-items:center;justify-content:space-between;height:68px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:800;color:var(--navy);font-size:18px}
+.brand img{width:38px;height:38px;border-radius:50%;object-fit:cover}
+.brand:hover{text-decoration:none}
+.links{display:flex;gap:26px;list-style:none}
+.links a{color:var(--ink);font-weight:500;font-size:15px}
+.links a:hover{color:var(--blue);text-decoration:none}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:12px 22px;border-radius:999px;font-weight:600;font-size:15px;border:2px solid var(--blue);transition:.2s}
+.btn-primary{background:var(--blue);color:#fff}
+.btn-primary:hover{background:var(--blue-dk);border-color:var(--blue-dk);text-decoration:none}
+.btn-ghost{color:#fff;border-color:rgba(255,255,255,.6)}
+.btn-ghost:hover{background:rgba(255,255,255,.12);text-decoration:none}
+.menu-btn{display:none;background:none;border:0;cursor:pointer;padding:8px}
+.menu-btn span{display:block;width:24px;height:2px;background:var(--navy);margin:5px 0;border-radius:2px}
+
+/* Hero */
+.hero{background:radial-gradient(1200px 500px at 85% -10%,#1b96ff55,transparent),linear-gradient(135deg,var(--navy) 0%,#0b5cab 100%);color:#fff;padding:150px 0 96px}
+.hero-grid{display:grid;grid-template-columns:1.4fr 1fr;gap:56px;align-items:center}
+.hero .eyebrow{color:#90d0fe}
+.hero h1{font-size:clamp(38px,5.2vw,60px);line-height:1.08;font-weight:800;margin:10px 0 14px}
+.hero .role{font-size:clamp(18px,2vw,22px);font-weight:500;color:#d8ecff;margin-bottom:18px}
+.hero p.intro{color:#c9e1f8;max-width:600px;margin-bottom:30px}
+.hero-ctas{display:flex;gap:14px;flex-wrap:wrap}
+.portrait{position:relative;justify-self:center}
+.portrait img{width:min(340px,80vw);aspect-ratio:1;object-fit:cover;border-radius:28px;border:6px solid rgba(255,255,255,.15);box-shadow:0 30px 60px rgba(0,0,0,.3)}
+.portrait .tag{position:absolute;left:-24px;bottom:28px;background:#fff;color:var(--navy);padding:12px 16px;border-radius:12px;box-shadow:var(--shadow);font-weight:700;font-size:14px;line-height:1.3}
+.portrait .tag small{display:block;color:var(--muted);font-weight:500}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:64px}
+.stat{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.14);border-radius:var(--radius);padding:20px}
+.stat b{display:block;font-size:30px;font-weight:800}
+.stat span{color:#c9e1f8;font-size:14px}
+
+/* About */
+.about-grid{display:grid;grid-template-columns:1.3fr 1fr;gap:48px;align-items:start}
+.about-grid p{margin-bottom:14px;color:#33404d}
+.facts{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:26px;box-shadow:var(--shadow)}
+.facts h3{font-size:16px;color:var(--navy);margin-bottom:12px}
+.facts ul{list-style:none}
+.facts li{display:flex;justify-content:space-between;gap:16px;padding:10px 0;border-bottom:1px dashed var(--line);font-size:15px}
+.facts li:last-child{border:0}
+.facts li span:first-child{color:var(--muted)}
+.facts li span:last-child{font-weight:600;text-align:right}
+
+/* Expertise */
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:36px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:26px;box-shadow:var(--shadow);transition:transform .2s}
+.card:hover{transform:translateY(-3px)}
+.card .ic{width:44px;height:44px;border-radius:12px;background:var(--sky);color:var(--blue);display:grid;place-items:center;margin-bottom:14px}
+.card h3{font-size:18px;color:var(--navy);margin-bottom:8px}
+.card p{color:var(--muted);font-size:15px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.chip{background:var(--sky);color:var(--blue-dk);font-size:13px;font-weight:600;padding:5px 11px;border-radius:999px}
+
+/* Experience */
+#experience{background:#fff}
+.timeline{margin-top:40px;position:relative;padding-left:32px}
+.timeline:before{content:"";position:absolute;left:9px;top:6px;bottom:6px;width:2px;background:var(--line)}
+.job{position:relative;margin-bottom:28px}
+.job:before{content:"";position:absolute;left:-29px;top:26px;width:14px;height:14px;border-radius:50%;background:#fff;border:3px solid var(--blue)}
+.job.current:before{background:var(--blue);box-shadow:0 0 0 6px #0176d322}
+.job .card{padding:24px 26px}
+.job-head{display:flex;justify-content:space-between;flex-wrap:wrap;gap:6px 16px;align-items:baseline}
+.job-head h3{margin:0}
+.job .org{font-weight:600;color:var(--blue)}
+.job .when{font-size:14px;color:var(--muted);font-weight:500}
+.badge-now{background:#e6f7ee;color:#08703c;font-size:12px;font-weight:700;padding:3px 9px;border-radius:999px;margin-left:8px;vertical-align:middle}
+.job ul{margin:12px 0 0 18px;color:#33404d;font-size:15px}
+.job li{margin-bottom:6px}
+
+/* Certifications */
+.certs{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:14px;margin-top:36px}
+.cert{display:flex;gap:14px;align-items:center;background:#fff;border:1px solid var(--line);border-radius:12px;padding:16px 18px}
+.cert .dot{flex:none;width:38px;height:38px;border-radius:10px;background:linear-gradient(135deg,var(--blue),#1b96ff);color:#fff;display:grid;place-items:center}
+.cert b{display:block;font-size:15px;color:var(--navy);line-height:1.3}
+.cert small{color:var(--muted);font-size:13px}
+.cert.copado .dot{background:linear-gradient(135deg,#0c3b5c,#2d8fd5)}
+.th{display:grid;grid-template-columns:1fr 1.2fr;gap:28px;margin-top:40px;align-items:stretch}
+.th-stats{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
+.th-stats div{background:var(--navy);color:#fff;border-radius:12px;padding:20px}
+.th-stats b{font-size:28px;font-weight:800;display:block}
+.th-stats span{color:#b9d5f2;font-size:14px}
+
+/* Projects */
+#projects{background:#fff}
+.proj{overflow:hidden;padding:0;display:flex;flex-direction:column}
+.proj .thumb{aspect-ratio:16/9;background:var(--sky);overflow:hidden}
+.proj .thumb img{width:100%;height:100%;object-fit:cover}
+.proj .body{padding:20px 22px 22px;display:flex;flex-direction:column;flex:1}
+.proj .kind{font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.08em;color:var(--teal);margin-bottom:6px}
+.proj h3{font-size:17px}
+.proj a.more{margin-top:auto;padding-top:12px;font-weight:600;font-size:14px}
+.earlier{margin-top:40px;background:var(--bg);border:1px solid var(--line);border-radius:var(--radius);padding:22px 26px}
+.earlier h3{font-size:16px;color:var(--navy);margin-bottom:10px}
+.earlier ul{list-style:none;display:flex;flex-wrap:wrap;gap:10px 22px;font-size:15px}
+
+/* Education */
+.edu{display:flex;gap:20px;align-items:center;margin-top:28px}
+.edu .card{flex:1}
+
+/* Contact */
+.contact{background:linear-gradient(135deg,var(--navy),#0b5cab);color:#fff;text-align:center}
+.contact h2.title{color:#fff}
+.contact .lead{color:#c9e1f8;margin:0 auto 32px}
+.contact-cards{display:flex;gap:18px;justify-content:center;flex-wrap:wrap}
+.cc{display:flex;align-items:center;gap:14px;background:#fff;color:var(--navy);padding:18px 26px;border-radius:14px;font-weight:600;min-width:280px;box-shadow:0 10px 30px rgba(0,0,0,.2)}
+.cc:hover{text-decoration:none;transform:translateY(-2px)}
+.cc svg{color:var(--blue)}
+.cc small{display:block;color:var(--muted);font-weight:500;font-size:13px;text-align:left}
+footer{background:#021a3a;color:#8fa9c6;text-align:center;padding:22px;font-size:14px}
+
+/* Reveal */
+.reveal{opacity:0;transform:translateY(18px);transition:opacity .6s ease,transform .6s ease}
+.reveal.in{opacity:1;transform:none}
+
+@media (max-width:960px){
+  .hero-grid,.about-grid,.th{grid-template-columns:1fr}
+  .portrait{order:-1}
+  .grid3{grid-template-columns:1fr 1fr}
+  .stats{grid-template-columns:repeat(2,1fr)}
+}
+@media (max-width:760px){
+  .links{display:none;position:absolute;top:68px;left:0;right:0;flex-direction:column;gap:0;background:#fff;border-bottom:1px solid var(--line)}
+  .links.open{display:flex}
+  .links a{display:block;padding:14px 24px}
+  .menu-btn{display:block}
+  .grid3{grid-template-columns:1fr}
+  section{padding:64px 0}
+  .portrait .tag{left:8px}
+}
+@media (prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none;transition:none}html{scroll-behavior:auto}}
+</style>
 </head>
-
 <body>
-    <!-- Header Area wrapper Starts -->
-    <header id="header-wrap">
-        <!-- Navbar Start -->
-        <nav class="navbar navbar-expand-lg fixed-top scrolling-navbar indigo">
-            <div class="container">
-                <!-- Brand and toggle get grouped for better mobile display -->
-                <div class="navbar-header">
-                    <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#main-navbar" aria-controls="main-navbar" aria-expanded="false" aria-label="Toggle navigation">
-                        <span class="navbar-toggler-icon"></span>
-                        <span class="icon-menu"></span>
-                        <span class="icon-menu"></span>
-                        <span class="icon-menu"></span>
-                    </button>
-                    <a href="index.html" class="navbar-brand">
-                        <img src="assets/img/Portfolio.png" style="border-radius:50%;width:65px;height:65px" alt="">&nbsp;&nbsp;Prafull Jain </a>
-                </div>
-                <div class="collapse navbar-collapse" id="main-navbar">
-                    <ul class="onepage-nev navbar-nav mr-auto w-100 justify-content-end clearfix">
-                        <li class="nav-item active">
-                            <a class="nav-link" href="#hero-area"> Home </a>
-                        </li>
-                        <li class="nav-item">
-                            <a class="nav-link" href="#about"> About </a>
-                        </li>
-                        <li class="nav-item">
-                            <a class="nav-link" href="#services"> Skills </a>
-                        </li>
-                        <li class="nav-item">
-                            <a class="nav-link" href="#resume"> Resume </a>
-                        </li>
-                        <li class="nav-item">
-                            <a class="nav-link" href="#portfolios"> My Projects </a>
-                        </li>
-                        <li class="nav-item">
-                            <a class="nav-link" href="#contact"> Contact </a>
-                        </li>
-                        <li class="nav-item">
-                            <a class="nav-link" href="#portfolioapk"> Prafull Jain Portfolio Mobile App </a>
-                        </li>
-                    </ul>
-                </div>
-            </div>
-            <!-- Mobile Menu Start -->
-            <ul class="onepage-nev mobile-menu">
-                <li>
-                    <a href="#home">Home</a>
-                </li>
-                <li>
-                    <a href="#about">About</a>
-                </li>
-                <li>
-                    <a href="#services">Skills</a>
-                </li>
-                <li>
-                    <a href="#resume">Resume</a>
-                </li>
-                <li>
-                    <a href="#portfolio">My Projects</a>
-                </li>
-                <li>
-                    <a href="#contact">Contact</a>
-                </li>
-                <li>
-                    <a href="#portfolioapk">Prafull Jain Portfolio Mobile App</a>
-                </li>
-            </ul>
-            <!-- Mobile Menu End -->
-        </nav>
-        <!-- Navbar End -->
-        <!-- Hero Area Start -->
-        <div id="hero-area" class="hero-area-bg">
-            <div class="overlay"></div>
-            <div class="container">
-                <div class="row">
-                    <div class="col-md-12 col-sm-12 text-center">
-                        <div class="contents">
-                            <h5 class="script-font wow fadeInUp" data-wow-delay="0.2s">Hi,I'm</h5>
-                            <h2 class="head-title wow fadeInUp" data-wow-delay="0.4s">Prafull Jain</h2>
-                            <img src="assets/img/about/about.jpg" class="script-title wow fadeInUp" data-wow-delay="0.6s" id="logo" alt="Profile">
-                            <p class="script-font wow fadeInUp" data-wow-delay="0.8s">Senior Salesforce Developer at Cloud4Good
-                                <br />
-                                <br /> 9XSalesforce Certified(ADM 201, PD1, PD2 , Platform App Builder, Associate, Data Architect, AI Associate,AI Specialist & Education Cloud Consultant)
-                                <br />
-                                <br /> All Star Ranger 💫🌟💫✨💫🌟...
-                                <br />
-                                <br /> Copado Fundamentals I and II Certified<span style='display:none'>, Software Developer(J2SE,J2EE) <br /> and <br /> Mobile Application Developer(Android) </span>
-                            </p>
-                            <ul class="social-icon wow fadeInUp" data-wow-delay="1.0s">
-                                <li>
-                                    <a class="facebook" href="https://www.facebook.com/prafull.jain.22" target="_blank">
-                                        <i class="icon-social-facebook"></i>
-                                    </a>
-                                </li>
-                                <li>
-                                    <a class="twitter" href="https://twitter.com/Prafull221199" target="_blank">
-                                        <i class="icon-social-twitter"></i>
-                                    </a>
-                                </li>
-                                <li>
-                                    <a class="instagram" href="https://www.instagram.com/prafull.introvrt/" target="_blank">
-                                        <i class="icon-social-instagram"></i>
-                                    </a>
-                                </li>
-                                <li>
-                                    <a class="linkedin" href="https://www.linkedin.com/in/prafull-j-58b278151/" target="_blank">
-                                        <i class="icon-social-linkedin"></i>
-                                    </a>
-                                </li>
-                                <li>
-                                    <a class="google" href="mailto:prafulljaincp@gmail.com" target="_blank">
-                                        <i class="icon-social-google"></i>
-                                    </a>
-                                </li>
-                                <li>
-                                    <a class="github" href="https://github.com/PrafullJain" target="_blank">
-                                        <i class="icon-social-github"></i>
-                                    </a>
-                                </li>
-                                <li>
-                                    <a href="https://www.forcetalks.com/prafull-jain" target="_blank" title="Forcetalks">
-                                        <img src="assets/img/gallery/forcetalks.png" style="width: 35px;margin-top: -8px;height: 35px;border-radius: 20px;" />
-                                    </a>
-                                </li>
-                                <li>
-                                    <a class="medium" href="https://medium.com/@prafulljaincp" target="_blank">
-                                        <img src="assets/img/gallery/medium.svg" style="width: 35px;margin-top: -8px;height: 35px;border-radius: 20px;" />
-                                    </a>
-                                </li>
-                                <li>
-                                    <a href="https://live.playg.app/profile/prafull#general" target="_blank" title="Playground">
-                                        <img src="https://live.playg.app/assets/images/logo.svg" style="width: 35px;margin-top: -8px;height: 35px;border-radius: 20px;" />
-                                    </a>
-                                </li>
-                                <li>
-                                    <a href="https://trailblazer.me/id/prafull2299" target="_blank" title="Trailhead Profile">
-                                        <img src="assets/img/gallery/trailhead.png" style="width: 35px;margin-top: -8px;height: 35px;border-radius: 20px;" />
-                                    </a>
-                                </li>
-                                <li>
-                                    <a href="https://maps.app.goo.gl/vwr2TLuRQ7nAQLB8A" target="_blank" title="Agrawal HPC Book Center">
-                                        <img src="https://cdn-icons-png.flaticon.com/512/2913/2913972.png" style="width: 35px;margin-top: -8px;height: 35px;border-radius: 20px;" />
-                                    </a>
-                                </li>
-                            </ul>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
-        <!-- Hero Area End -->
-    </header>
-    <!-- Header Area wrapper End -->
-    <!-- About Section Start -->
-    <section id="about" class="section-padding">
-        <div class="container">
-            <div class="row">
-                <div class="col-lg-6 col-md-6 col-sm-12 col-xs-12">
-                    <div class="img-thumb wow fadeInLeft" data-wow-delay="0.3s">
-                        <img class="img-fluid" src="assets/img/about/about.jpg" style="border-radius:30%" alt="">
-                    </div>
-                </div>
-                <div class="col-lg-6 col-md-6 col-sm-12 col-xs-12">
-                    <div class="profile-wrapper wow fadeInRight" data-wow-delay="0.3s">
-                        <h3>Hi Guys.I'm Prafull Jain</h3>
-                        <p style="font-weight: bold;color: #660707;">
-                            I am a Senior Salesforce Developer with 6.5 years of experience, specializing in CRM software development, including both SaaS and PaaS solutions. Over the course of my career, I have successfully contributed to 12+ projects across a diverse range of industries,
-                            including Education, Healthcare, Automotive, Finance, Real Estate, Marketing, and Non-Profit sectors.
-                            <br/>
-                            <br/> I hold a Bachelor's degree in Computer Engineering from
-                            <a href="https://poornima.edu.in" target="_blank">
-                                <a href='https://www.poornima.edu.in/'> <u>Poornima University</u></a>
-                            </a>,Jaipur (2016-2020). My professional interests lie in Cloud Enterprise Application Development (specifically SFDC), backend system application development, and mobile application development (Salesforce1 and Android).
-                            <br/>
-                            <br/> In addition to my development experience, I have authored over 5 technical articles and created several Salesforce add-on products, showcasing my passion for sharing knowledge and driving innovation within the Salesforce ecosystem.
-                            I have also been nominated twice for the Trailblazer Community Leaderboard in recognition of my contributions to the community, including providing 54 Best Answers and earning 63 Superbadges.
-                        </p>
-                        <br>
-                        <div class="about-profile">
-                            <ul class="admin-profile">
-                                <li>
-                                    <span class="pro-title"> Name </span>
-                                    <span class="pro-detail">Prafull Jain</span>
-                                </li>
-                                <li>
-                                    <span class="pro-title"> Age </span>
-                                    <span class="pro-detail">26 Years</span>
-                                </li>
-                                <li>
-                                    <span class="pro-title"> Country </span>
-                                    <span class="pro-detail">India</span>
-                                </li>
-                                <li>
-                                    <span class="pro-title"> Location </span>
-                                    <span class="pro-detail">Baran, Rajasthan, INDIA</span>
-                                </li>
-                                <li>
-                                    <span class="pro-title"> E-mail </span>
-                                    <span class="pro-detail">prafulljaincp@gmail.com</span>
-                                </li>
-                                <li>
-                                    <span class="pro-title"> Phone </span>
-                                   
-                                </li>
-                                <li>
-                                    <span class="" style="width: 34px !important;!i;!;font-weight: 700;color: #040404;"> Current <br/>Organization : </span>
-                                    <span class="pro-detail"> 
-									<a href="https://cloud4good.com/" style="margin-left: 6%;" target="_blank">
-  										<img src="https://cloud4good.com/wp-content/uploads/2020/05/e7d751a417898c902b24feaf0c35f33b9ec55525_original-768x245.png" alt="CloudforGood" style="max-width: 100%;width: 10rem;height: auto;margin-top: -1rem;">
-									</a>
-									</span>
-                                </li>
-                            </ul>
-                        </div>
-                        <a href="#" class="btn btn-common">
-                            <i class="icon-paper-clip"></i> Download Resume </a>
-                        <a href="#contact" class="btn btn-danger">
-                            <i class="icon-speech"></i> Contact Me </a>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
-    <!-- About Section End -->
-    <!-- Services Section Start -->
-    <section id="services" class="services section-padding">
-        <h2 class="section-title wow flipInX" data-wow-delay="0.4s">What I do</h2>
-        <div class="container">
-            <!-- Row-1 -->
-            <div class="row">
-                <!-- Services item -->
-                <div class="col-md-6 col-lg-12 col-xs-12" style="max-width: 80%;min-width: 100%;">
-                    <div class="services-item wow rotateIn" data-wow-delay="1.3s">
-                        <div class="icon">
-                            <a href='https://trailblazer.me/id/prafull2299' target="_blank" title="Salesforce Sales Cloud">
-                                <img width="25%" height="22%" src="https://wordpress.beyondthecloud.dev/wp-content/uploads/2025/04/Sales_Cloud-1.png" style="margin: 10px;">
-                            </a>
-                            <a href='https://trailblazer.me/id/prafull2299' target="_blank" title="Salesforce Service Cloud">
-                                <img width="30%" height="30%" src="https://redpathcg.com/wp-content/uploads/2021/12/service-cloud.png" style="margin-top: -7%;min-height: 35px;max-height: 125px;" />
-                            </a>
-                            <a href='https://trailblazer.me/id/prafull2299' target="_blank" title="Salesforce Marketing Cloud">
-                                <img width="30%" height="30%" src="assets/img/background/sfmc.png" />
-                            </a>
-                            <br/>
-                            <a href='https://trailblazer.me/id/prafull2299' target="_blank" title="Salesforce Experience Cloud">
-                                <img src="https://cirrico.com/wp-content/uploads/2023/11/experience-cloud-copy.png" />
-                            </a>&nbsp;&nbsp;
-							   <a href='https://trailblazer.me/id/prafull2299' target="_blank" title="Salesforce Education Cloud">
-                                <img src="https://dazeworks.com/wp-content/uploads/2019/06/salesforce_education_cloud.jpg" style="width: 220px;border-radius: 93px;height: 210px;
-									border: 1px solid white;text-align: center;box-shadow: rgba(0, 0, 0, 0.5) 0px 3px 20px 6px;" />
-                            </a>&nbsp;&nbsp;
-                            <a href='https://trailblazer.me/id/prafull2299' target="_blank" title="All Star Ranger">
-                                <img width="20%" height="22%" src="https://res.cloudinary.com/trailhead/image/upload/public-trailhead/assets/images/ranks/all-star-ranger.png" />
-                            </a>&nbsp;&nbsp;
-                            <a href='https://trailblazer.me/id/prafull2299' target="_blank" title="Salesforce Vlocity/Industry Cloud">
-                                <img width="30%" height="30%" src="https://arizent.brightspotcdn.com/9b/3f/50f6b3484cec95b98839ad15972d/salesforce-and-vlocity.png" />
-                            </a>
-                            <a href='https://trailblazer.me/id/prafull2299' target="_blank" title="Five Star Ranger Rank Leaderboard">
-                                <div style="margin: 20px;text-align: center;font-size: 40px;color: green;font-weight: bold;font-family: math;">
-                                    <center style="display: inline-flex;">
-                                        <span style="">901<br/><label style="color: rgb(89,89,89);font-size: 20px;font-weight: 500;">Badges</label></span>
-                                        <span style="margin-left: 1rem;">478,525<br/><label style="color: rgb(89,89,89);font-size: 20px;font-weight: 500;">Points</label></span>
-                                        <span style="margin-left: 1rem;">104<br/><label style="color: rgb(89,89,89);font-size: 20px;font-weight: 500;">Trails</label></span>
-                                    </center>
-					<br/>
-					<center>
-						<span style="margin-left: 1rem;">63<br/><label style="color: rgb(89,89,89);font-size: 20px;font-weight: 500;">Superbadges</label></span>
-					</center>
-                                </div>
-                            </a>
 
-                            <a href="https://trailblazer.me/id/prafull2299" target="_blank" title="Salesforce Certified Administrator">
-                                <img width="20%" height="30%" style="margin-bottom: 10px;" src="https://drm.file.force.com/servlet/servlet.ImageServer?id=0153k00000A5Mu5&oid=00DF0000000gZsu&lastMod=1617267801000">
-                            </a>
-                            <a href="https://trailblazer.me/id/prafull2299" target="_blank" title="Salesforce Certified Platform Developer">
-                                <img width="20%" height="30%" style="margin-bottom: 10px;" src="https://drm.file.force.com/servlet/servlet.ImageServer?id=0153k00000A5Mtz&oid=00DF0000000gZsu&lastMod=1617268528000">
-                            </a>
-                            <a href="https://trailblazer.me/id/prafull2299" target="_blank" title="Salesforce Certified Platform App Builder">
-                                <img width="20%" height="30%" style="margin-bottom: 10px;" src="https://drm.file.force.com/servlet/servlet.ImageServer?id=0153k00000A5Mtl&oid=00DF0000000gZsu&lastMod=1617268490000">
-                            </a>
-                            <a href="https://trailblazer.me/id/prafull2299" target="_blank" title="Salesforce Certified Platform Developer II">
-                                <img width="20%" height="30%" style="margin-bottom: 10px;" src="https://drm.file.force.com/servlet/servlet.ImageServer?id=0153k00000A5Mth&oid=00DF0000000gZsu&lastMod=1617268556000">
-                            </a>
-                            <a href="https://trailblazer.me/id/prafull2299" target="_blank" title="Salesforce Certified Associate">
-                                <img width="20%" height="30%" style="margin-bottom: 10px;" src="https://drm.file.force.com/servlet/servlet.ImageServer?id=0153k000008zZI2&oid=00DF0000000gZsu&lastMod=1662618561000">
-                            </a>
-                            <a href="https://trailblazer.me/id/prafull2299" target="_blank" title="Salesforce Certified Data Architect">
-                                <img width="20%" height="30%" style="margin-bottom: 10px;" src="https://drm.file.force.com/servlet/servlet.ImageServer?id=0153k00000BB2nM&oid=00DF0000000gZsu&lastMod=1638349236000">
-                            </a>
-                            <a href="https://trailblazer.me/id/prafull2299" target="_blank" title="Salesforce Certified AI Associate">
-                                <img width="13%" height="25%" style="margin-bottom: 10px;" src="https://drm.file.force.com/servlet/servlet.ImageServer?id=0153k00000BEqgH&oid=00DF0000000gZsu&lastMod=1693557495000">
-                            </a>
-                            <a href="https://trailblazer.me/id/prafull2299" target="_blank" title="Salesforce Certified AI Specialist">
-                                <img width="20%" height="30%" style="margin-bottom: 10px;" src="https://drm.my.salesforce.com/servlet/servlet.ImageServer?id=015KV00000B8Hnp&oid=00DF0000000gZsu&lastMod=1723530339000">
-                            </a>
-                            <br />
-							 <a href="https://trailblazer.me/id/prafull2299" target="_blank" title="Salesforce Certified Education Cloud Consultant">
-                                <img width="20%" height="30%" style="margin-bottom: 10px;" src="https://drm.my.salesforce.com/servlet/servlet.ImageServer?id=015Rf00000MACBK&oid=00DF0000000gZsu&lastMod=1746777861000">
-                            </a>
-							<br/>
-                            <a href="https://success.copado.com/s/validate-credentials" target="_blank" title="Copado Certified FUNDAMENTALS I">
-                                <img width="20%" height="30%" style="margin-bottom: 10px;" src="https://success.copado.com/resource/1656330891000/Community/CommunityResources/badges/FUNDAMENTALS_I.png">
-                            </a>
-                            <a href="https://success.copado.com/s/validate-credentials" target="_blank" title="Copado Certified FUNDAMENTALS II">
-                                <img width="20%" height="30%" style="margin-bottom: 10px;" src="https://success.copado.com/resource/1656330891000/Community/CommunityResources/badges/FUNDAMENTALS_II.png">
-                            </a>
-                        </div>
-                        <div class="icon" style="margin-left:5%;">
-                            <a href='https://trailblazer.me/id/prafull2299' target="_blank" title="App Customization Specialist">
-                                <img width="9%" height="9%" src="assets/img/background/appcs.png" alt="App Customization Specialist" />
-                            </a>
-                            <a href='https://trailblazer.me/id/prafull2299' target="_blank" title="Security Specialist">
-                                <img width="9%" height="9%" src="assets/img/background/secs.png" alt="Security Specialist" />
-                            </a>
-                            <a href='https://trailblazer.me/id/prafull2299' target="_blank" title="Lightning Experience Reports & Dashboards Specialist">
-                                <img width="9%" height="9%" src="assets/img/background/lexs.png" alt="Lightning Experience Reports & Dashboards Specialist" />
-                            </a>
-                            <a href='https://trailblazer.me/id/prafull2299' target="_blank" title="Business Administration Specialist">
-                                <img width="9%" height="9%" src="assets/img/background/busadms.png" alt="Business Administration Specialist" />
-                            </a>
-                            <a href='https://trailblazer.me/id/prafull2299' target="_blank" title="Apex Specialist">
-                                <img width="9%" height="9%" src="assets/img/background/apexs.png" alt="Apex Specialist" />
-                            </a>
-                            <a href='https://trailblazer.me/id/prafull2299' target="_blank" title="Process Automation Specialist">
-                                <img width="9%" height="9%" src="assets/img/background/proauts.png" alt="Process Automation Specialist" />
-                            </a>
-                            <a href='https://trailblazer.me/id/prafull2299' target="_blank" title="Developer Super Set">
-                                <img width="10%" height="10%" src="https://res.cloudinary.com/hy4kyit2a/f_auto,fl_lossy,q_70/learn/superbadges/superbadge_developer_superset/513dd652e042afb679675ee70bc694e2_badge.png" alt="Developer Super Set" />
-                            </a>
-                            <a href='https://trailblazer.me/id/prafull2299' target="_blank" title="Data Integration Specialist">
-                                <img width="9%" height="9%" src="https://res.cloudinary.com/hy4kyit2a/f_auto,fl_lossy,q_70/learn/superbadges/superbadge_integration/109b07c27bdad837c3c0776db69650c1_badge.png" alt="Data Integration Specialist" />
-                            </a>
-                            <a href='https://trailblazer.me/id/prafull2299' target="_blank" title="Advanced Apex Specialist">
-                                <img width="9%" height="9%" src="https://res.cloudinary.com/hy4kyit2a/f_auto,fl_lossy,q_70/learn/superbadges/superbadge_aap/dcfd3a2d114b5954ea59f2b2cd061121_badge.png" alt="Advanced Apex Specialist" />
-                            </a>
-                            <a href='https://trailblazer.me/id/prafull2299' target="_blank" title="Authentication Governance Superbadge Unit">
-                                <img width="9%" height="9%" src="https://res.cloudinary.com/hy4kyit2a/f_auto,fl_lossy,q_70/learn/superbadges/superbadge_governing_authentication_sbu/c098eb671a4d4b9c8a568f9ef70e500a_badge.png" alt="Authentication Governance Superbadge Unit" />
-                            </a>
-                            <br />
-                            <a href='https://trailblazer.me/id/prafull2299' target="_blank" title="Connected App Security Superbadge">
-                                <img width="9%" height="9%" src="https://res.cloudinary.com/hy4kyit2a/f_auto,fl_lossy,q_70/learn/superbadges/superbadge_connected_app_security_sbu/6997e2b166b65a99508289254da9f08f_badge.png" alt="Connected App Security Superbadge" />
-                            </a>
-                            <a href='https://trailblazer.me/id/prafull2299' target="_blank" title="Lightning Web Components Specialist">
-                                <img width="9%" height="9%" src="https://res.cloudinary.com/hy4kyit2a/f_auto,fl_lossy,q_70/learn/superbadges/superbadge_lwc_specialist/0b422a78e019b08aa699dc76b48cc7e8_badge.png" alt="Lightning Web Components Specialist" />
-                            </a>
-                            <a href='https://trailblazer.me/id/prafull2299' target="_blank" title="Lightning Implementation Specialist">
-                                <img width="9%" height="9%" src="https://res.cloudinary.com/hy4kyit2a/f_auto,fl_lossy,q_70/learn/superbadges/superbadge_lightning_specialist/376bacc0ed80519fcc49d55f69e7766d_badge.png" alt="Lightning Implementation Specialist" />
-                            </a>
-                            <a href='https://trailblazer.me/id/prafull2299' target="_blank" title="Screen Flow Fundamentals Superbadge">
-                                <img width="9%" height="9%" src="https://res.cloudinary.com/hy4kyit2a/f_auto,fl_lossy,q_70/learn/superbadges/superbadge_screen_flows_sbu/06e80d331cf1d25d596094afa738f712_badge.png" alt="Screen Flow Fundamentals Superbadge" />
-                            </a>
-                            <a href='https://trailblazer.me/id/prafull2299' target="_blank" title="Record-Triggered Flow Superbadge">
-                                <img width="10%" height="10%" src="https://res.cloudinary.com/hy4kyit2a/f_auto,fl_lossy,q_70/learn/superbadges/superbadge_record_triggered_flows_sbu/3a82d839acd6d2ddc08ac9420bc3d340_badge.png" alt="Record-Triggered Flow Superbadge" />
-                            </a>
-                            <a href='https://trailblazer.me/id/prafull2299' target="_blank" title="Lightning Experience Specialist">
-                                <img width="9%" height="9%" src="https://res.cloudinary.com/hy4kyit2a/f_auto,fl_lossy,q_70/learn/superbadges/superbadge_lex/fec7e5aa3aa903ae95c273fa29098f26_badge.png" alt="Lightning Experience Specialist" />
-                            </a>
-                            <a href='https://trailblazer.me/id/prafull2299' target="_blank" title="Selling with Sales Cloud Specialist">
-                                <img width="9%" height="9%" src="https://res.cloudinary.com/hy4kyit2a/f_auto,fl_lossy,q_70/learn/superbadges/superbadge_selling_sales_cloud_specialist/410ab959cbab3efb33e3f7773ce1f98c_badge.png" alt="Selling with Sales Cloud Specialist" />
-                            </a>
-                            <a href='https://trailblazer.me/id/prafull2299' target="_blank" title="Aura Components Specialist">
-                                <img width="9%" height="9%" src="https://res.cloudinary.com/hy4kyit2a/f_auto,fl_lossy,q_70/learn/superbadges/superbadge_lcf/237ffb9c4441b37d525ec1695c16e5fb_badge.png" alt="Aura Components Specialist" />
-                            </a>
-                            <a href='https://trailblazer.me/id/prafull2299' target="_blank" title="Service Cloud Specialist">
-                                <img width="9%" height="9%" src=" https://res.cloudinary.com/hy4kyit2a/f_auto,fl_lossy,q_70/learn/superbadges/superbadge-service-cloud-admin-specialist/8bc48ae493f3f928e11aba3d8a200c93_badge.png" alt="Service Cloud Specialist" />
-                            </a>
-                            <a href='https://trailblazer.me/id/prafull2299' target="_blank" title="Access Governance Superbadge Unit">
-                                <img width="9%" height="9%" src="https://res.cloudinary.com/hy4kyit2a/f_auto,fl_lossy,q_70/learn/superbadges/superbadge_governing_access_sbu/476d05ca5f8e4373526963bf410cc2e0_badge.png" alt="Access Governance Superbadge Unit" />
-                            </a>
-                        </div>
+<header>
+  <div class="wrap nav">
+    <a href="#top" class="brand"><img src="assets/img/Portfolio.png" alt="">Prafull Jain</a>
+    <button class="menu-btn" aria-label="Toggle navigation" aria-expanded="false" onclick="toggleMenu(this)"><span></span><span></span><span></span></button>
+    <ul class="links" id="navlinks">
+      <li><a href="#about">About</a></li>
+      <li><a href="#expertise">Expertise</a></li>
+      <li><a href="#experience">Experience</a></li>
+      <li><a href="#certifications">Certifications</a></li>
+      <li><a href="#projects">Contributions</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </div>
+</header>
 
-                        <div class="services-content">
-                            <a href="https://trailhead.salesforce.com/trailblazer-community/users/0053A00000FMVvrQAH/feed?lang=en&tab=best" target="_blank" title="Trailblazer Community">
-                                <img src="https://www.rolustech.com/wp-content/uploads/2018/01/tb.jpg" style="width: 10%;height: 10%;" alt="Trailblazer Community">
-                                <span style="font-size: 20px;margin: 9px;">Best Answers 54&nbsp; <img style="height: 45px;margin-left: -15px;border: 0;width: 83px;" src='  data:image/svg+xml,%3C%3Fxml%20version%3D%221.0%22%20encoding%3D%22UTF-8%22%3F%3E%3Csvg%20viewBox%3D%220%200%2022%2022%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%3Cpath%20transform%3D%22translate%28-49%20-181%29%22%20d%3D%22m70.267%20182.46h-3.6667v-0.72998c0-0.40149-0.33-0.72998-0.73333-0.72998h-11.733c-0.40333%200-0.73333%200.32849-0.73333%200.72998v0.72998h-3.6667c-0.40333%200-0.73333%200.32849-0.73333%200.72998v4.7449c0%201.825%201.4667%203.2849%203.3%203.2849h1.6867c1.0267%202.336%203.2633%203.9784%205.9767%204.0149%202.7867%200.0365%205.1333-1.6425%206.1233-4.0149h1.6133c1.8333%200%203.3-1.46%203.3-3.2849v-4.7449c0-0.40149-0.33-0.72998-0.73333-0.72998zm-17.724%206.9518c-0.54098%200-0.95468-0.49069-0.95468-1.1324v-3.3971h1.9094v4.001c0%200.18873%200%200.33971%200.031823%200.52843zm15.869-1.1324c0%200.64167-0.41369%201.1324-0.95468%201.1324h-0.9865c0-0.15098%200.031823-0.33971%200.031823-0.49069v-4.0387h1.9094zm-4.6373%2012.391h-0.37745c-1.2456%200-2.2647-1.0482-2.2647-2.3294v-0.77647c0-0.23294-0.15098-0.38824-0.37745-0.38824h-1.5098c-0.22647%200-0.37745%200.15529-0.37745%200.38824v0.77647c0%201.2812-1.0191%202.3294-2.2647%202.3294h-0.37745c-0.4152%200-0.7549%200.34941-0.7549%200.77647v0.77647c0%200.42706%200.33971%200.77647%200.7549%200.77647h7.549c0.4152%200%200.7549-0.34941%200.7549-0.77647v-0.77647c0-0.42706-0.33971-0.77647-0.7549-0.77647z%22%20fill%3D%22%23ec8c25%22%2F%3E%3C%2Fsvg%3E' alt='Best Answer'>
-                  </span>
-                                <br/>
-                                <p>2XNominated for Trailblazer Community Answer Leaderboard</p>
-                            </a>
-                            <h3>
-                  <a href="#">Cloud Based Application Development</a>
-                </h3>
-                            <p>
-                                <u>Salesforce</u>
-                            </p>
-                            <p>
-                                <u>Intermediate</u>
-                            </p>
-                            <p>
-                                <a href='https://trailblazer.me/id/prafull2299' target="_blank" title="TrailHead Profile">
-                                    <u>TrailBlazer Profile</u>
-                                </a>
-                            </p>
-                        </div>
-                    </div>
-                </div>
-            </div>
-            <br/>
-            <!-- Row-2 -->
-            <div class="row">
-                <!-- Services item -->
-                <div class="col-md-6 col-lg-4 col-xs-10">
-                    <div class="services-item wow fadeInDown" data-wow-delay="0.3s">
-                        <div class="icon">
-                            <img width="50px" height="94px" src="assets/img/background/FED.ico" />
-                        </div>
-                        <div class="services-content">
-                            <h3>
-                  <a href="#">Front-end Development</a>
-                </h3>
-                            <p>
-                                <u>HTML,CSS & JavaScript</u>
-                            </p>
-                        </div>
-                    </div>
-                </div>
-                <!-- Services item -->
-                <div class="col-md-6 col-lg-4 col-xs-10">
-                    <div class="services-item wow fadeInDown" data-wow-delay="0.6s">
-                        <div class="icon">
-                            <img width="120px" height="94px" src="assets/img/background/BESD.ico" />
-                        </div>
-                        <div class="services-content">
-                            <h3>
-                  <a href="#">Backend-Software Development</a>
-                </h3>
-                            <p>
-                                <u>C++,J2SE & J2EE(With MySQL Database) <u>
-                </p>
-              </div>
-            </div>
-          </div>
-          <!-- Services item -->
-          <div class="col-md-12 col-lg-4 col-xs-10" style="min-width:104%;">
-            <div class="services-item wow fadeInDown" data-wow-delay="0.6s">
-              <div class="icon">
-                <img width="120px" height="94px" src="assets/img/background/MED.ico" />
-              </div>
-              <div class="services-content">
-                <h3>
-                  <a href="#">Mobile-Application Development</a>
-                </h3>
-                <p>
-                  <u>Android (Intermediate) <u>
-                </p>
-              </div>
-            </div>
-          </div>
+<!-- Hero -->
+<section class="hero" id="top">
+  <div class="wrap">
+    <div class="hero-grid">
+      <div>
+        <div class="eyebrow">Salesforce Developer &middot; Industry Clouds</div>
+        <h1>Prafull Jain</h1>
+        <div class="role">Senior Salesforce Developer at Cloud for Good</div>
+        <p class="intro">I design and build scalable Salesforce solutions for education, financial services and public sector organizations, combining Apex, Lightning Web Components, Flows and OmniStudio with a strong focus on platform best practices.</p>
+        <div class="hero-ctas">
+          <a class="btn btn-primary" href="#contact">Get in Touch</a>
+          <a class="btn btn-ghost" href="https://www.linkedin.com/in/prafull-j-58b278151/" target="_blank" rel="noopener">View LinkedIn Profile</a>
         </div>
-	</div>
-    </section>
-    <!-- Services Section End -->
-    <!-- Resume Section Start -->
-    <div id="resume" class="section-padding">
-      <div class="container">
-        <div class="row">
-          <div class="col-lg-6 col-md-6 col-sm-6">
-            <div class="education wow fadeInRight" data-wow-delay="0.3s">
-              <ul class="timeline">
-                <li>
-                  <i class="icon-graduation"></i>
-                  <h2 class="timelin-title">Education</h2>
-                </li>
-				<li>
-                  <div class="content-text">
-                    <h3 class="line-title">Working as Senior Consultant(Salesforce) in <a href='https://xebia.com/'>Xebia (Appcino Technologies)</a>, Jaipur,Rajasthan </h3>
-                    <span>2023 - 2025</span>
-                    <p class="line-text">During my 2.6 years of experience in the Education/Financial industry, I delivered scalable Salesforce solutions using Sales/Service & Experience Cloud. I have strong expertise in both out-of-the-box and programmatic approaches, including Apex Triggers, Batch Apex,Optimization with Best Practices and Queueable Apex. I worked in an Agile methodology, handled client demos, prepared technical documentation, managed CI/CD deployments using change sets, and supported UAT and smoke testing.</p>
-                  </div>
-                </li>
-		<li>
-                  <div class="content-text">
-                    <h3 class="line-title">Working as Senior Salesforce Developer(Salesforce) in <a href='https://www.merkle.com/en/locations/asia-pacific/india.html'>Merkle Sokrati</a>, Pune </h3>
-                    <span>2022 - 2023</span>
-                    <p class="line-text">In this 9 months tenure, I've learn about Salesforce Service Cloud feature including Omnichannel/ Flows Automation/ Case management using support processes/record types with mixing of flows automation for our Healthcare Inventory Industry & DevOps process CI/CD using Flosum & Metadata API. Worked in Agile Methodlogy for long term/scalability of SFDC Projects.</p>
-                  </div>
-                </li>
-		<li>
-                  <div class="content-text">
-                    <h3 class="line-title">Working as Salesforce Developer(Analyst/DC Associate Engineer) in <a href='https://www2.deloitte.com/global/en.html'>Deloitte Consulting India Pvt. Ltd</a>, Gurgaon </h3>
-                    <span>2021 - 2022</span>
-                    <p class="line-text">In this 1.3yr, I've learn about Salesforce Community/Experience Clouds with mixing of Customization & Configuartion Process (Flows, Vlocity Insurance Package, LWC, LC) & DevOps process CI/CD using Git & Metadata API. I also known about security and Agile Methodlogy for long term of SFDC Projects.</p>
-                  </div>
-                </li>
-                <li>
-                  <div class="content-text">
-                    <h3 class="line-title">Working as Salesforce Developer in <a href='https://cyntexa.com/'>Cyntexa Labs Pvt Ltd</a>, Jaipur </h3>
-                    <span>2020 - 2021</span>
-                    <p class="line-text">In this 1.7yr, I've learn about Salesforce Development and their different Clouds. I also known about security & cloud optimization limit aspects in SFDC.</p>
-                  </div>
-                </li>
-                <li>
-                  <div class="content-text">
-                    <h3 class="line-title">B.Tech in Computer Engineering <br> <a href='https://www.poornima.edu.in/'>Poornima University,Jaipur </a></h3>
-                    <span>2016 - 2020</span>
-                    <p class="line-text">In this years,I learn lot of technolgies and their working also problem-solving technique for life-long learning as well as personality development.</p>
-                  </div>
-                </li>
-                <li>
-                  <div class="content-text">
-                    <h3 class="line-title">Higher Secondary School - New Alpha English Senior Secondary School,Baran</h3>
-                    <span>2014 - 2016</span>
-                    <p class="line-text">PCM Branch</p>
-                  </div>
-                </li>
-                <li>
-                  <div class="content-text">
-                    <h3 class="line-title">Secondary School - New Alpha English Senior Secondary School,Baran</h3>
-                    <span>2008 - 2014</span>
-                    <p class="line-text">First Winner in Solo Dance Competition at School Level & First Position in Best Solo Runner-Up Dance Competition organised by Dainik Bhaskar in 2012</p>
-                  </div>
-                </li>
-              </ul>
-            </div>
-          </div>
-          <div class="col-lg-6 col-md-6 col-sm-6">
-            <div class="experience wow fadeInRight" data-wow-delay="0.6s">
-              <ul class="timeline">
-                <li>
-                  <i class="icon-briefcase"></i>
-                  <h2 class="timelin-title">Project Experience</h2>
-                </li>
-				 <li>
-                  <div class="content-text">
-                    <h3 class="line-title"><a href='https://xebia.com/'>Xebia (Appcino Technologies)</a></h3>
-                    <span>August,2023- December,2025</span>
-                    <p class="line-text"> I've working over Education/Financial Industry projects in this 2.6yr tenure <br />
-                      <br /> Service Cloud<label style='margin-left:2em'>- 1</label><br />
-					  <br /> Sales/Experience Cloud<label style='margin-left:2em'>- 1</label><br />
-                      <br /> Third Party Managed Packages (Mogli SMS/Geo-Pointe/Adobe Sign/V-PlayBook/Mainstay AI Bot)<br />
-					  <br /> Lightning Components/Flows/Dynamic Forms<br />
-                      <br />
-                    <p class="line-text"> You can download my <a href="#">Resume</a> to see more Information. </p>
-                    <p>
-                  </div>
-                </li>
-				<li>
-                  <div class="content-text">
-                    <h3 class="line-title"><a href='https://www.merkle.com/en/locations/asia-pacific/india.html'>Merkle Sokrati</a></h3>
-                    <span>01st November,2022 - 28th July,2023</span>
-                    <p class="line-text"> I've working over HealthCare Industry projects in this 9 months tenure <br />
-                      <br /> Service Cloud <label style='margin-left:2em'>- 1</label><br />
-                      <br /> Case Management/OOTB<br />
-		      <br /> Lightning Components/Flows/Dynamic Forms<br />
-                      <br />
-                    <p class="line-text"> You can download my <a href="#">Resume</a> to see more Information. </p>
-                    <p>
-                  </div>
-                </li>
-		 <li>
-                  <div class="content-text">
-                    <h3 class="line-title"><a href='https://www2.deloitte.com/global/en.html'>Deloitte Consulting India Pvt. Ltd</a></h3>
-                    <span>30th August,2021 - 31st October,2022</span>
-                    <p class="line-text"> I've working over 2 projects in this 1.3 years <br />
-                      <br /> Service Cloud <label style='margin-left:2em'>- 2</label>
-                      <br /> Community/Experience Cloud <label style='margin-left:1em'>- 2</label>
-		      <br /> Vlocity Insurance Package Cloud <label style='margin-left:2.7em'>- 1</label>
-                      <br />
-                    <p>
-                  </div>
-                </li>
-                <li>
-                  <div class="content-text">
-                    <h3 class="line-title"><a href='https://cyntexa.com/'>Cyntexa Labs Pvt Ltd Projects</a></h3>
-                    <span>01 January,2020 - 27 August,2021</span>
-                    <p class="line-text"> I've working on 9 projects in this 1.7 years <br />
-                      <br /> Sales Cloud <label style='margin-left:2.7em'>- 7</label>
-                      <br /> Service Cloud <label style='margin-left:2em'>- 1</label>
-                      <br /> Marketing Cloud <label style='margin-left:1em'>- 1</label>
-                      <br />
-                    <p>
-                  </div>
-                </li>
-                <li>
-                  <div class="content-text">
-                    <h3 class="line-title">Training & Placement Android Application as Mini Project - IVth Semester in <a href='https://www.poornima.edu.in/'>Poornima University</a>.</h3>
-                    <span>24 March,2019 - 18 June,2019</span>
-                    <p class="line-text">This application is actually for Poornima University that has two panels one is of Admin Panel & another one is Student Panel(By Registering the Students through Poornima-Mail Id).You can get More details on My <a href="https://github.com/PrafullJain?tab=repositories" target="_blank"> Github Repositry</a>.
-                    <p>
-                  </div>
-                </li>
-                <li>
-                  <div class="content-text">
-                    <h3 class="line-title">Work on J2EE Web Services - Winter Internship in <a href="http://www.vanisb.com/" target="_blank">Vanisb Technology</a>
-                    </h3>
-                    <span>28 Nov,2018 - 18 Feb,2019</span>
-                    <p class="line-text">It was includes Shoplist Website(Using JSP/Servlet), <a href="https://www.bakingo.com/">Bakingo</a>,Emailer(Window System Application Using J2SE). </p>
-                  </div>
-                </li>
-                <li>
-                  <div class="content-text">
-                    <h3 class="line-title">Examination System - Core Java Certification Project at <a href="http://www.soha.org.in/" target="_blank">Soha Technologies Pvt. Ltd</a>
-                    </h3>
-                    <span> 16 July,2018 - 24 August,2018</span>
-                    <p class="line-text">This application is runs on Window-64bit OS that contains provides diiferent practice assesments on different languages along with different levels & also with explanation your result.</p>
-                  </div>
-                </li>
-              </ul>
-            </div>
-          </div>
-        </div>
+      </div>
+      <div class="portrait">
+        <img src="assets/img/about/about.jpg" alt="Prafull Jain">
+        <div class="tag">12&times; Salesforce Certified<small>All Star Ranger &middot; Agentblazer Legend &rsquo;26</small></div>
       </div>
     </div>
-    <!-- Resume Section End -->
-    <!-- Portfolio Section -->
-    <section id="portfolios" class="section-padding">
-      <!-- Container Starts -->
-      <div class="container">
-        <h2 class="section-title wow flipInX" data-wow-delay="0.4s">My Projects</h2>
-        <div class="row">
-          <div class="col-md-12">
-            <!-- Portfolio Controller/Buttons -->
-            <div class="controls text-center">
-              <a class="filter active btn btn-common" data-filter="all"> All </a>
-              <a class="filter active btn btn-common" data-filter=".sfdc"> SFDC (Salesforce.com Projects) </a>
-              <a class="filter btn btn-common" data-filter=".java"> Java </a>
-              <a class="filter btn btn-common" data-filter=".android"> Android </a>
-              <a class="filter btn btn-common" data-filter=".py"> Python </a>
-              <a class="filter btn btn-common" data-filter=".html"> HTML/CSS </a>
-              <a class="filter btn btn-common" data-filter=".os"> Other Stuffs </a>
-            </div>
-            <!-- Portfolio Controller/Buttons Ends-->
-          </div>
-          <!-- Portfolio Recent Projects -->
-	
-          <div id="portfolio" class="row wow fadeInDown" data-wow-delay="0.4s">
-		<div class="col-sm-6 col-md-4 col-lg-4 col-xl-4 mix sfdc">
-			<div class="portfolio-item">
-			  <div class="shot-item">
-			    <img src="https://cdn.forcetalks.com/wp-content/uploads/2023/03/Navigator-in-LWC.png" height="250px" alt="" />
-			    <div class="overlay">
-			      <div class="icons">
-			 	    <a class="lightbox preview" href="https://cdn.forcetalks.com/wp-content/uploads/2023/03/Navigator-in-LWC.png" target="_blank">
-				      <i class="icon-eye"></i>
-				    </a>
-				<div class="content-text">
-				  <p class="projcaption">Navigator in LWC</p>
-				</div>
-				<a class="link" href="https://www.forcetalks.com/marketplace/navigator-in-lightning-web-component/" target="_blank">
-				  <i class="icon-link"></i>
-				</a>
-			      </div>
-			    </div>
-			  </div>
-			</div>
-             	</div>
+    <div class="stats">
+      <div class="stat reveal"><b>7+</b><span>Years in the Salesforce ecosystem</span></div>
+      <div class="stat reveal"><b>12&times;</b><span>Salesforce certifications</span></div>
+      <div class="stat reveal"><b>12+</b><span>Project implementations</span></div>
+      <div class="stat reveal"><b>54</b><span>Best Answers on Trailblazer Community</span></div>
+    </div>
+  </div>
+</section>
 
-            <div class="col-sm-6 col-md-4 col-lg-4 col-xl-4 mix sfdc">
-                <div class="portfolio-item">
-                  <div class="shot-item">
-                    <img src="https://i.ibb.co/71yMFd3/Salesforce-Chat-GPT-Logo.gif" height="250px" alt="" />
-                    <div class="overlay">
-                      <div class="icons">
-                  <a class="lightbox preview" href="https://forcetalks.s3.amazonaws.com/wp-content/uploads/2022/12/15113646/salesforce-chat-gpt.png" target="_blank">
-                              <i class="icon-eye"></i>
-                            </a>
-                        <div class="content-text">
-                          <p class="projcaption">⚡Salesforce⚡+Chat-GPT LWC</p>
-                        </div>
-                        <a class="link" href="https://www.forcetalks.com/marketplace/salesforcechat-gpt-lwc-integration/" target="_blank">
-                          <i class="icon-link"></i>
-                        </a>
-                      </div>
-                    </div>
-                  </div>
-                </div>
-             </div>
+<!-- About -->
+<section id="about">
+  <div class="wrap about-grid">
+    <div class="reveal">
+      <div class="eyebrow">About</div>
+      <h2 class="title">Building on the Salesforce platform since 2020</h2>
+      <p>I am a Senior Salesforce Developer with over seven years of experience delivering CRM solutions on Salesforce, both SaaS and PaaS. I have contributed to more than twelve implementations across Education, Financial Services, Public Sector, Healthcare, Automotive, Real Estate, Marketing and Non-Profit organizations.</p>
+      <p>My work spans Sales, Service, Experience and Marketing Cloud as well as industry solutions, including Education Cloud, Financial Services Cloud, Public Sector Solutions and Industries (Vlocity/OmniStudio). I am comfortable with both declarative and programmatic development, from Flows and Dynamic Forms to Apex, Batch and Queueable jobs, Lightning Web Components and REST integrations.</p>
+      <p>I enjoy giving back to the Trailblazer Community: I have been nominated twice for the Community Answers Leaderboard, written technical articles with over 50,000 views, and published several reusable Salesforce components.</p>
+    </div>
+    <aside class="facts reveal">
+      <h3>At a glance</h3>
+      <ul>
+        <li><span>Current role</span><span>Senior Salesforce Developer</span></li>
+        <li><span>Company</span><span>Cloud for Good</span></li>
+        <li><span>Focus</span><span>Education, FSC, Public Sector</span></li>
+        <li><span>DevOps</span><span>Copado, Flosum, Git, SFDX</span></li>
+        <li><span>Trailhead</span><span>All Star Ranger</span></li>
+        <li><span>Agentblazer</span><span>Legend &rsquo;26</span></li>
+        <li><span>Languages</span><span>English, Hindi</span></li>
+      </ul>
+    </aside>
+  </div>
+</section>
 
-	   <div class="col-sm-6 col-md-4 col-lg-4 col-xl-4 mix sfdc">
-              <div class="portfolio-item">
-                <div class="shot-item">
-                  <img src="https://cdn.forcetalks.com/wp-content/uploads/2022/01/Object-Viewer-Lightning-Web-Component-banner.png" height="250px" alt="" />
-                  <div class="overlay">
-                    <div class="icons">
-			    <a class="lightbox preview" href="https://cdn.forcetalks.com/wp-content/uploads/2022/01/Object-Viewer-Lightning-Web-Component-banner.png" target="_blank">
-                        	<i class="icon-eye"></i>
-                      	</a>
-                      <div class="content-text">
-                        <p class="projcaption">Object Viewer - Lightning Web Component</p>
-                      </div>
-                      <a class="link" href="https://www.forcetalks.com/marketplace/object-viewer-lightning-web-component/" target="_blank">
-                        <i class="icon-link"></i>
-                      </a>
-                    </div>
-                  </div>
-                </div>
-              </div>
-           </div>
-	   <div class="col-sm-6 col-md-4 col-lg-4 col-xl-4 mix sfdc">
-              <div class="portfolio-item">
-                <div class="shot-item">
-                  <img src="https://cdn.forcetalks.com/wp-content/uploads/2022/01/Data-Masking-Lightning-Web.png" height="250px" alt="" />
-                  <div class="overlay">
-                    <div class="icons">
-			    <a class="lightbox preview" href="https://cdn.forcetalks.com/wp-content/uploads/2022/01/Data-Masking-Lightning-Web.png" target="_blank">
-                        	<i class="icon-eye"></i>
-                      	</a>
-                      <div class="content-text">
-                        <p class="projcaption">Data Masking - Lightning Web Component</p>
-                      </div>
-                      <a class="link" href="https://www.forcetalks.com/marketplace/data-masking-lightning-web-component/" target="_blank">
-                        <i class="icon-link"></i>
-                      </a>
-                    </div>
-                  </div>
-                </div>
-              </div>
-           </div>
-	   <div class="col-sm-6 col-md-4 col-lg-4 col-xl-4 mix sfdc">
-              <div class="portfolio-item">
-                <div class="shot-item">
-                  <img src="assets/img/gallery/Playground.png" height="250px" alt="" />
-                  <div class="overlay">
-                    <div class="icons">
-                    	<a class="lightbox preview" href="assets/img/gallery/Playground.png" target="_blank">
-                        	<i class="icon-eye"></i>
-                      	</a>
-                      <div class="content-text">
-                        <p class="projcaption">SFDC Reusable Component on Playground</p>
-                      </div>
-                      <a class="link" href="https://live.playg.app/profile/prafull#plays" target="_blank">
-                        <i class="icon-link"></i>
-                      </a>
-                    </div>
-                  </div>
-                </div>
-              </div>
-            </div>
-	    <div class="col-sm-6 col-md-4 col-lg-4 col-xl-4 mix sfdc">
-              <div class="portfolio-item">
-                <div class="shot-item">
-                  <img src="https://miro.medium.com/v2/resize:fit:786/format:webp/1*Vt-flFpEl3sEcgQEdRK7SA.png" height="250px" alt="" />
-                  <div class="overlay">
-                    <div class="icons">
-                      <a class="lightbox preview" href="https://miro.medium.com/v2/resize:fit:786/format:webp/1*Vt-flFpEl3sEcgQEdRK7SA.png" target="_blank">
-                        <i class="icon-eye"></i>
-                      </a>
-                      <div class="content-text">
-                        <p class="projcaption">Mass/Bulk Insert Custom MetaData Records through CSV | Salesforce Developer Guide</p>
-                      </div>
-                      <a class="link" href="https://medium.com/@prafulljaincp/mass-bulk-insert-custom-meta-data-records-through-csv-salesforce-developer-guide-4c03482d8acf?source=user_profile_page---------3-------------2c95466750ee---------------" target="_blank">
-                        <i class="icon-link"></i>
-                      </a>
-                    </div>
-                  </div>
-                </div>
-              </div>
-            </div>
-            <div class="col-sm-6 col-md-4 col-lg-4 col-xl-4 mix sfdc">
-              <div class="portfolio-item">
-                <div class="shot-item">
-                  <img src="assets/img/gallery/Drag-and-Drop.jpg" height="250px" alt="" />
-                  <div class="overlay">
-                    <div class="icons">
-                      <a class="lightbox preview" href="assets/img/gallery/Drag-and-Drop.jpg" target="_blank">
-                        <i class="icon-eye"></i>
-                      </a>
-                      <div class="content-text">
-                        <p class="projcaption">Drag and Drop address field on Map</p>
-                      </div>
-                      <a class="link" href="https://medium.com/@prafulljaincp/drag-and-drop-address-field-on-google-map-salesforce-help-guide-f4e2ef407290?source=user_profile_page---------0-------------2c95466750ee---------------" target="_blank">
-                        <i class="icon-link"></i>
-                      </a>
-                    </div>
-                  </div>
-                </div>
-              </div>
-            </div>
-            <div class="col-sm-6 col-md-4 col-lg-4 col-xl-4 mix sfdc">
-              <div class="portfolio-item">
-                <div class="shot-item">
-                  <img src="https://miro.medium.com/v2/resize:fit:1100/format:webp/1*D4aMh1rM2KDgLrvvhesZdg.png" height="250px" alt="" />
-                  <div class="overlay">
-                    <div class="icons">
-                      <a class="lightbox preview" href="https://miro.medium.com/v2/resize:fit:1100/format:webp/1*D4aMh1rM2KDgLrvvhesZdg.png" target="_blank">
-                        <i class="icon-eye"></i>
-                      </a>
-                      <div class="content-text">
-                        <p class="projcaption">Lightning Component Inside Lightning Web Component Using Visualforce Page</p>
-                      </div>
-                      <a class="link" href="https://medium.com/@prafulljaincp/salesforce-lightning-component-inside-lightning-web-component-using-visualforce-page-228e54235fba?source=user_profile_page---------2-------------2c95466750ee---------------" target="_blank">
-                        <i class="icon-link"></i>
-                      </a>
-                    </div>
-                  </div>
-                </div>
-              </div>
-            </div>
-	    <div class="col-sm-6 col-md-4 col-lg-4 col-xl-4 mix sfdc">
-              <div class="portfolio-item">
-                <div class="shot-item">
-                  <img src="assets/img/gallery/NLC.gif" height="250px" alt="" />
-                  <div class="overlay">
-                    <div class="icons">
-                      <a class="lightbox preview" href="assets/img/gallery/NLC.png" target="_blank">
-                        <i class="icon-eye"></i>
-                      </a>
-                      <div class="content-text">
-                        <p class="projcaption">News-Lightning Component</p>
-                      </div>
-                      <a class="link" href="https://www.forcetalks.com/marketplace/news-lightning-component/" target="_blank">
-                        <i class="icon-link"></i>
-                      </a>
-                    </div>
-                  </div>
-                </div>
-              </div>
-            </div>
-            <div class="col-sm-6 col-md-4 col-lg-4 col-xl-4 mix sfdc">
-				<div class="portfolio-item">
-				<div class="shot-item">
-					<img src="https://miro.medium.com/v2/resize:fit:1100/format:webp/1*7_i_IcqLLxUp0Lz8U3ByqA.png" height="250px" alt="" />
-					<div class="overlay"><div class="icons">
-						<a class="lightbox preview" href="https://miro.medium.com/v2/resize:fit:1100/format:webp/1*7_i_IcqLLxUp0Lz8U3ByqA.png" target="_blank">
-							<i class="icon-eye"></i>
-						</a>
-						<div class="content-text">
-							<p class="projcaption">DocuSign E-Signature Package Guide in Salesforce</p>
-						</div>
-						<a class="link" href="https://medium.com/@prafulljaincp/docusign-e-signature-in-salesforce-the-integration-guide-b7dc9ea47e11?source=user_profile_page---------1-------------2c95466750ee---------------" target="_blank">
-							<i class="icon-link"></i>
-						</a>
-					</div>
-					</div>
-				</div>
-			</div>
-			</div>
-		
-		  	
-		  
-		  <div class="col-sm-6 col-md-4 col-lg-4 col-xl-4 mix sfdc">
-			<div class="portfolio-item">
-				<div class="shot-item">
-					<img src="assets/img/gallery/Marketing-Cloud-Custom-Profile.jpg" height="250px" alt="" />
-						<div class="overlay">
-                            <div class="icons">
-                                <a class="lightbox preview" href="assets/img/gallery/Marketing-Cloud-Custom-Profile.jpg" target="_blank">
-                                    <i class="icon-eye"></i>
-                                </a>
-                                <div class="content-text">
-                                    <p class="projcaption">
-                                        Marketing Cloud Custom Profile & Subscription Center
-                                    </p>
-                                </div>
-                                <a class="link" href="https://medium.com/@prafulljaincp/salesforce-marketing-cloud-custom-profile-and-preference-centre-35e009c83185" target="_blank">
-                                    <i class="icon-link"></i>
-                                </a>
-				            </div>
-                        </div>
-                </div>
-            </div>
-        </div>
-        <div class="col-sm-6 col-md-4 col-lg-4 col-xl-4 mix java">
-              <div class="portfolio-item">
-                <div class="shot-item">
-                  <img src="assets/img/gallery/SMS.png" height="250px" alt="" />
-                  <div class="overlay">
-                    <div class="icons">
-                      <a class="lightbox preview" href="assets/img/gallery/SMS.png" target="_blank">
-                        <i class="icon-eye"></i>
-                      </a>
-                      <div class="content-text">
-                        <p class="projcaption">Store Mangement System</p>
-                      </div>
-                      <a class="link" href="https://github.com/PrafullJain/Store-Management-System" target="_blank">
-                        <i class="icon-link"></i>
-                      </a>
-                    </div>
-                  </div>
-                </div>
-              </div>
-            </div>
-            <div class="col-sm-6 col-md-4 col-lg-4 col-xl-4 mix java">
-              <div class="portfolio-item">
-                <div class="shot-item">
-                  <img src="assets/img/gallery/Emailer.png" height="250px" alt="" />
-                  <div class="overlay">
-                    <div class="icons">
-                      <a class="lightbox preview" href="assets/img/gallery/Emailer.png" target="_blank">
-                        <i class="icon-eye"></i>
-                      </a>
-                      <div class="content-text">
-                        <p class="projcaption">Emailer</p>
-                      </div>
-                      <a class="link" href="https://github.com/PrafullJain/Emailer" target="_blank">
-                        <i class="icon-link"></i>
-                      </a>
-                    </div>
-                  </div>
-                </div>
-              </div>
-            </div>
-            <div class="col-sm-6 col-md-4 col-lg-4 col-xl-4 mix java">
-              <div class="portfolio-item">
-                <div class="shot-item">
-                  <img src="assets/img/gallery/JAW.png" height="250px" alt="" />
-                  <div class="overlay">
-                    <div class="icons">
-                      <a class="lightbox preview" href="assets/img/gallery/JAW.png" target="_blank">
-                        <i class="icon-eye"></i>
-                      </a>
-                      <div class="content-text">
-                        <p class="projcaption">Java Application World</p>
-                      </div>
-                      <a class="link" href="https://github.com/PrafullJain/Java-Application-World" target="_blank">
-                        <i class="icon-link"></i>
-                      </a>
-                    </div>
-                  </div>
-                </div>
-              </div>
-            </div>
-            <div class="col-sm-6 col-md-4 col-lg-4 col-xl-4 mix java">
-              <div class="portfolio-item">
-                <div class="shot-item">
-                  <img src="assets/img/gallery/Brick_breaker.jpg" height="250px" alt="" />
-                  <div class="overlay">
-                    <div class="icons">
-                      <a class="lightbox preview" href="assets/img/gallery/Brick_breaker.jpg" target="_blank">
-                        <i class="icon-eye"></i>
-                      </a>
-                      <div class="content-text">
-                        <p class="projcaption">Breakout-Brick Game</p>
-                      </div>
-                      <a class="link" href="https://github.com/PrafullJain/Breakout-Brick-Game" target="_blank">
-                        <i class="icon-link"></i>
-                      </a>
-                    </div>
-                  </div>
-                </div>
-              </div>
-            </div>
-            <div class="col-sm-6 col-md-4 col-lg-4 col-xl-4 mix java">
-              <div class="portfolio-item">
-                <div class="shot-item">
-                  <img src="assets/img/gallery/Number-System Puzzle.png" height="250px" alt="" />
-                  <div class="overlay">
-                    <div class="icons">
-                      <a class="lightbox preview" href="assets/img/gallery/Number-System Puzzle.png" target="_blank">
-                        <i class="icon-eye"></i>
-                      </a>
-                      <div class="content-text">
-                        <p class="projcaption">Number-System Puzzle Game</p>
-                      </div>
-                      <a class="link" href="https://github.com/PrafullJain/Number-System-Puzzle" target="_blank">
-                        <i class="icon-link"></i>
-                      </a>
-                    </div>
-                  </div>
-                </div>
-              </div>
-            </div>
-            <div class="col-sm-6 col-md-4 col-lg-4 col-xl-4 mix android">
-              <div class="portfolio-item">
-                <div class="shot-item">
-                  <img src="assets/img/gallery/tp.png" height="250px" alt="" />
-                  <div class="overlay">
-                    <div class="icons">
-                      <a class="lightbox preview" href="assets/img/gallery/tp.png" target="_blank">
-                        <i class="icon-eye"></i>
-                      </a>
-                      <div class="content-text">
-                        <p class="projcaption">Training & Placement Application</p>
-                      </div>
-                      <a class="link" href="https://github.com/PrafullJain/TrainingPlacement-Android-Application-using-Mysql-PHP-integration" target="_blank">
-                        <i class="icon-link"></i>
-                      </a>
-                    </div>
-                  </div>
-                </div>
-              </div>
-            </div>
-            <div class="col-sm-6 col-md-4 col-lg-4 col-xl-4 mix android ">
-              <div class="portfolio-item">
-                <div class="shot-item">
-                  <img src="assets/img/gallery/Miwok.png" height="250px" alt="" />
-                  <div class="overlay">
-                    <div class="icons">
-                      <a class="lightbox preview" href="assets/img/gallery/Miwok.png" target="_blank">
-                        <i class="icon-eye"></i>
-                      </a>
-                      <div class="content-text">
-                        <p class="projcaption">Miwok Language Application</p>
-                      </div>
-                      <a class="link" href="https://github.com/PrafullJain/Miwok-Language-App-in-Android" target="_blank">
-                        <i class="icon-link"></i>
-                      </a>
-                    </div>
-                  </div>
-                </div>
-              </div>
-            </div>
-            <div class="col-sm-6 col-md-4 col-lg-4 col-xl-4 mix py">
-              <div class="portfolio-item">
-                <div class="shot-item">
-                  <img src="assets/img/gallery/Jarvis.jpg" height="250px" alt="" />
-                  <div class="overlay">
-                    <div class="icons">
-                      <a class="lightbox preview" href="assets/img/gallery/Jarvis.jpg" target="_blank">
-                        <i class="icon-eye"></i>
-                      </a>
-                      <div class="content-text">
-                        <p class="projcaption">Speech Recognition System - Jarvis</p>
-                      </div>
-                      <a class="link" href="https://github.com/PrafullJain/Speech-Recognition-Jarvis-in-Python" target="_blank">
-                        <i class="icon-link"></i>
-                      </a>
-                    </div>
-                  </div>
-                </div>
-              </div>
-            </div>
-            <div class="col-sm-6 col-md-4 col-lg-4 col-xl-4 mix html">
-              <div class="portfolio-item">
-                <div class="shot-item">
-                  <img src="assets/img/gallery/HTML.png" height="250px" alt="" />
-                  <div class="overlay">
-                    <div class="icons">
-                      <a class="lightbox preview" href="assets/img/gallery/HTML.png" target="_blank">
-                        <i class="icon-eye"></i>
-                      </a>
-                      <div class="content-text">
-                        <p class="projcaption">Heart Breaker Using HTML/CSS</p>
-                      </div>
-                      <a class="link" href="https://github.com/PrafullJain/HTML-HeartBreaker" target="_blank">
-                        <i class="icon-link"></i>
-                      </a>
-                    </div>
-                  </div>
-                </div>
-              </div>
-            </div>
-            <div class="col-sm-6 col-md-4 col-lg-4 col-xl-4 mix os">
-              <div class="portfolio-item">
-                <div class="shot-item">
-                  <img src="assets/img/gallery/os.png" height="250px" alt="" />
-                  <div class="overlay">
-                    <div class="icons">
-                      <a class="lightbox preview" href="assets/img/gallery/os.png" target="_blank">
-                        <i class="icon-eye"></i>
-                      </a>
-                      <a class="link" href="https://github.com/PrafullJain?tab=repositories" target="_blank">
-                        <i class="icon-link"></i>
-                      </a>
-                    </div>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
+<!-- Expertise -->
+<section id="expertise" style="padding-top:0">
+  <div class="wrap">
+    <div class="reveal">
+      <div class="eyebrow">Expertise</div>
+      <h2 class="title">What I bring to a Salesforce team</h2>
+      <p class="lead">End-to-end delivery, from requirements and solution design to development, deployment and documentation.</p>
+    </div>
+    <div class="grid3">
+      <div class="card reveal">
+        <div class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 10 12 5 2 10l10 5 10-5z"/><path d="M6 12v5c3 2 9 2 12 0v-5"/></svg></div>
+        <h3>Industry Clouds</h3>
+        <p>Student information systems, KYC and approval processes, and licensing and permitting solutions built on Salesforce industry data models.</p>
+        <div class="chips"><span class="chip">Education Cloud</span><span class="chip">Financial Services Cloud</span><span class="chip">Public Sector Solutions</span><span class="chip">NPSP</span></div>
       </div>
-      <!-- Container Ends -->
-    </section>
-    <!-- Portfolio Section Ends -->
-    <!-- Contact Section Start -->
-    <section id="contact" class="section-padding">
-      <div class="contact-form">
-        <div class="container">
-          <div class="row contact-form-area wow fadeInUp" data-wow-delay="0.4s">
-            <div class="col-md-12 col-lg-15 col-sm-11">
-              <div class="footer-right-area wow fadeIn">
-                <h2>Get in touch with me</h2>
-                <div class="footer-right-contact">
-                  <div class="single-contact">
-                    <div class="contact-icon">
-                      <i class="fa fa-map-marker"></i>
-                    </div>
-                    <p>Agrawal HPC Book Center,Station Road,Baran,RJ,IN&nbsp;&nbsp; <u>(Permanent Address)</u>
-                            </p>
-                        </div>
-                        <div class="single-contact">
-                            <div class="contact-icon">
-                                <i class="fa fa-envelope"></i>
-                            </div>
-                            <p>
-                                <a href="mailto:prafulljaincp@gmail.com">prafulljaincp@gmail.com</a>
-                            </p>
-                        </div>
-                        <div class="single-contact">
-                            <div class="contact-icon">
-                                <i class="fa fa-phone"></i>
-                            </div>
-                            <p>
-                                <a href="#">+ (91) </a>
-                            </p>
-                        </div>
-                    </div>
-                </div>
-            </div>
-            <!--
-                     <div class="col-md-12"><object style="border:0; height: 450px; width: 100%;" data="https://maps.google.com/maps?q=R.Dee%20PG%20&t=&z=13&ie=UTF8&iwloc=&output=embed"></object></div>
-                     -->
-            <div id="portfolioapk" style="margin:auto;font-size:20px">
-                <b>
-                <a href="PrafullJainPortfolio.apk" style="color:red">Download Prafull Jain Portfolio Mobile App </b>
-                </a>
-            </div>
+      <div class="card reveal">
+        <div class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m16 18 6-6-6-6M8 6l-6 6 6 6"/></svg></div>
+        <h3>Platform Development</h3>
+        <p>Scalable, bulk-safe code that respects governor limits, with test coverage and reusable patterns.</p>
+        <div class="chips"><span class="chip">Apex</span><span class="chip">LWC</span><span class="chip">Aura</span><span class="chip">Batch &amp; Queueable</span><span class="chip">SOQL</span></div>
+      </div>
+      <div class="card reveal">
+        <div class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="6" cy="6" r="3"/><circle cx="18" cy="18" r="3"/><path d="M6 9v3a6 6 0 0 0 6 6h3"/></svg></div>
+        <h3>Automation &amp; OmniStudio</h3>
+        <p>Declarative-first automation and guided experiences for internal users and portals.</p>
+        <div class="chips"><span class="chip">Flows</span><span class="chip">OmniScript</span><span class="chip">FlexCards</span><span class="chip">DataRaptor</span><span class="chip">Integration Procedures</span></div>
+      </div>
+      <div class="card reveal">
+        <div class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="14" rx="2"/><path d="M3 9h18"/></svg></div>
+        <h3>Core Clouds &amp; Portals</h3>
+        <p>Case management, omni-channel routing, sales processes and secure Experience Cloud portals.</p>
+        <div class="chips"><span class="chip">Sales Cloud</span><span class="chip">Service Cloud</span><span class="chip">Experience Cloud</span><span class="chip">Marketing Cloud</span></div>
+      </div>
+      <div class="card reveal">
+        <div class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10 13a5 5 0 0 0 7 0l3-3a5 5 0 0 0-7-7l-1 1"/><path d="M14 11a5 5 0 0 0-7 0l-3 3a5 5 0 0 0 7 7l1-1"/></svg></div>
+        <h3>Integrations &amp; AppExchange</h3>
+        <p>REST callouts and web services, plus configuration of third-party managed packages.</p>
+        <div class="chips"><span class="chip">REST API</span><span class="chip">DocuSign</span><span class="chip">Adobe Acrobat Sign</span><span class="chip">Mogli SMS</span><span class="chip">Geopointe</span><span class="chip">Twilio</span></div>
+      </div>
+      <div class="card reveal">
+        <div class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12a9 9 0 1 1-3-6.7L21 8"/><path d="M21 3v5h-5"/></svg></div>
+        <h3>DevOps &amp; Delivery</h3>
+        <p>CI/CD pipelines, package deployments, release support and clear technical documentation in Agile teams.</p>
+        <div class="chips"><span class="chip">Copado</span><span class="chip">Flosum</span><span class="chip">Git / GitLab</span><span class="chip">SFDX CLI</span><span class="chip">Metadata API</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Experience -->
+<section id="experience">
+  <div class="wrap">
+    <div class="reveal">
+      <div class="eyebrow">Experience</div>
+      <h2 class="title">Professional journey</h2>
+    </div>
+    <div class="timeline">
+
+      <div class="job current reveal"><div class="card">
+        <div class="job-head"><h3>Senior Salesforce Developer <span class="badge-now">Current</span></h3><span class="when">Dec 2025 – Present</span></div>
+        <div class="org"><a href="https://cloud4good.com/" target="_blank" rel="noopener">Cloud for Good</a></div>
+        <ul>
+          <li>Developed and enhanced a Student Information System (SIS) on <strong>Education Cloud</strong>, covering student enrollment, course management, alerts, badges and regulatory course-violation tracking.</li>
+          <li>Built customer verification (KYC), approval management and Certificate of Deposit (CD) maturity modules on <strong>Financial Services Cloud</strong>.</li>
+          <li>Delivered an Experience Cloud portal, application intake, inspection management and license/permit generation on <strong>Public Sector Solutions (LPI)</strong>, using AI-assisted development to accelerate delivery.</li>
+          <li>Supported CI/CD deployments and resolved deployment issues for an unmanaged package product.</li>
+          <li>Created and maintained installation and deployment guides.</li>
+        </ul>
+      </div></div>
+
+      <div class="job reveal"><div class="card">
+        <div class="job-head"><h3>Senior Consultant – Salesforce</h3><span class="when">Aug 2023 – Dec 2025</span></div>
+        <div class="org"><a href="https://xebia.com/" target="_blank" rel="noopener">Xebia (Appcino Technologies)</a></div>
+        <ul>
+          <li>Delivered scalable Sales, Service and Experience Cloud solutions for Education and Financial Services clients.</li>
+          <li>Built Apex triggers, Batch and Queueable Apex following platform best practices and performance optimization.</li>
+          <li>Implemented and configured managed packages including Mogli SMS, Geopointe, Adobe Acrobat Sign, V-Playbook and Mainstay AI.</li>
+          <li>Led client demos, prepared technical documentation, managed change-set deployments, and supported UAT and smoke testing in an Agile setup.</li>
+        </ul>
+      </div></div>
+
+      <div class="job reveal"><div class="card">
+        <div class="job-head"><h3>Senior Software Engineer – Salesforce</h3><span class="when">Nov 2022 – Jul 2023</span></div>
+        <div class="org"><a href="https://www.merkle.com/" target="_blank" rel="noopener">Merkle Sokrati</a></div>
+        <ul>
+          <li>Implemented Service Cloud case management for a healthcare inventory client using record types, support processes, Dynamic Forms and Flows.</li>
+          <li>Configured omni-channel routing, approval processes and security model.</li>
+          <li>Managed CI/CD deployments with Flosum and the Metadata API.</li>
+        </ul>
+      </div></div>
+
+      <div class="job reveal"><div class="card">
+        <div class="job-head"><h3>Analyst / DC Associate Engineer</h3><span class="when">Aug 2021 – Oct 2022</span></div>
+        <div class="org"><a href="https://www.deloitte.com/" target="_blank" rel="noopener">Deloitte Consulting India</a></div>
+        <ul>
+          <li>Built an internal healthcare asset on Experience (Community) Cloud using LWC, Aura and standard features, and owned the CI/CD process with Git.</li>
+          <li>Delivered a community portal for an automotive (driving) industry project using Vlocity OmniScript, FlexCards, DataRaptors and Integration Procedures.</li>
+          <li>Configured reports, dashboards, sharing rules, permission sets, field-level security and custom metadata.</li>
+        </ul>
+      </div></div>
+
+      <div class="job reveal"><div class="card">
+        <div class="job-head"><h3>Associate Software Engineer</h3><span class="when">Jan 2020 – Aug 2021</span></div>
+        <div class="org"><a href="https://cyntexa.com/" target="_blank" rel="noopener">Cyntexa Labs</a></div>
+        <ul>
+          <li>Delivered nine projects across Sales Cloud (7), Service Cloud and Marketing Cloud.</li>
+          <li>Developed Lightning Web Components and Aura components, and built HTTP callouts and REST web services.</li>
+        </ul>
+      </div></div>
+
+      <div class="job reveal"><div class="card">
+        <div class="job-head"><h3>Salesforce Blogger</h3><span class="when">Apr 2021 – Jul 2023</span></div>
+        <div class="org"><a href="https://www.forcetalks.com/prafull-jain" target="_blank" rel="noopener">Forcetalks</a></div>
+        <ul><li>Published technical articles and Marketplace components for the Salesforce community.</li></ul>
+      </div></div>
+
+    </div>
+
+    <div class="edu reveal">
+      <div class="card">
+        <div class="job-head"><h3>B.Tech, Computer Engineering</h3><span class="when">2016 – 2020</span></div>
+        <div class="org"><a href="https://www.poornima.edu.in/" target="_blank" rel="noopener">Poornima University, Jaipur</a></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Certifications -->
+<section id="certifications">
+  <div class="wrap">
+    <div class="reveal">
+      <div class="eyebrow">Credentials</div>
+      <h2 class="title">Certifications &amp; Trailhead</h2>
+      <p class="lead">All credentials are verifiable on my <a href="https://www.salesforce.com/trailblazer/prafull2299" target="_blank" rel="noopener">Trailblazer profile</a>.</p>
+    </div>
+    <div class="certs">
+      <div class="cert reveal"><div class="dot">✓</div><div><b>Platform Developer II</b><small>Salesforce</small></div></div>
+      <div class="cert reveal"><div class="dot">✓</div><div><b>Platform Developer I</b><small>Salesforce</small></div></div>
+      <div class="cert reveal"><div class="dot">✓</div><div><b>Data Architect</b><small>Salesforce</small></div></div>
+      <div class="cert reveal"><div class="dot">✓</div><div><b>Sharing and Visibility Designer</b><small>Salesforce</small></div></div>
+      <div class="cert reveal"><div class="dot">✓</div><div><b>Education Cloud Consultant</b><small>Salesforce</small></div></div>
+      <div class="cert reveal"><div class="dot">✓</div><div><b>Agentforce Specialist</b><small>Salesforce</small></div></div>
+      <div class="cert reveal"><div class="dot">✓</div><div><b>Platform App Builder</b><small>Salesforce</small></div></div>
+      <div class="cert reveal"><div class="dot">✓</div><div><b>Administrator</b><small>Salesforce</small></div></div>
+      <div class="cert reveal"><div class="dot">✓</div><div><b>AI Associate</b><small>Salesforce</small></div></div>
+      <div class="cert reveal"><div class="dot">✓</div><div><b>Associate</b><small>Salesforce</small></div></div>
+      <div class="cert copado reveal"><div class="dot">✓</div><div><b>Fundamentals I &amp; II</b><small>Copado</small></div></div>
+    </div>
+
+    <div class="th">
+      <div class="th-stats reveal">
+        <div><b>999</b><span>Trailhead badges</span></div>
+        <div><b>513K+</b><span>Trailhead points</span></div>
+        <div><b>112</b><span>Trails completed</span></div>
+        <div><b>63</b><span>Superbadges</span></div>
+        <div style="grid-column:1/-1;background:linear-gradient(90deg,#7526e3,#0176d3)"><b style="font-size:22px">Agentblazer Legend &rsquo;26</b><span>Highest Agentblazer status on Trailhead</span></div>
+      </div>
+      <div class="card reveal">
+        <h3>Selected superbadges</h3>
+        <div class="chips">
+          <span class="chip">Apex Specialist</span><span class="chip">Advanced Apex Specialist</span><span class="chip">Lightning Web Components Specialist</span><span class="chip">Data Integration Specialist</span><span class="chip">Process Automation Specialist</span><span class="chip">Security Specialist</span><span class="chip">Service Cloud Specialist</span><span class="chip">Aura Components Specialist</span><span class="chip">Developer Super Set</span><span class="chip">App Customization Specialist</span><span class="chip">Business Administration Specialist</span><span class="chip">Lightning Experience Specialist</span><span class="chip">Record-Triggered Flows</span><span class="chip">Screen Flow Fundamentals</span><span class="chip">Access &amp; Authentication Governance</span><span class="chip">Connected App Security</span>
         </div>
-        </div>
-        </div>
-    </section>
-    <!-- Contact Section End -->
-    <!-- Footer Section Start -->
-    <footer class="footer-area section-padding">
-        <div class="container">
-            <div class="row">
-                <div class="col-md-12">
-                    <div class="footer-text text-center wow fadeInDown" data-wow-delay="0.3s">
-                        <ul class="social-icon">
-                            <li>
-                                <a class="facebook" href="https://www.facebook.com/prafull.jain.22" target="_blank">
-                                    <i class="icon-social-facebook"></i>
-                                </a>
-                            </li>
-                            <li>
-                                <a class="twitter" href="https://twitter.com/Prafull221199" target="_blank">
-                                    <i class="icon-social-twitter"></i>
-                                </a>
-                            </li>
-                            <li>
-                                <a class="instagram" href="https://www.instagram.com/prafull.introvrt/" target="_blank">
-                                    <i class="icon-social-instagram"></i>
-                                </a>
-                            </li>
-                            <li>
-                                <a class="linkedin" href="https://www.linkedin.com/in/prafull-j-58b278151/" target="_blank">
-                                    <i class="icon-social-linkedin"></i>
-                                </a>
-                            </li>
-                            <li>
-                                <a class="google" href="mailto:prafulljaincp@gmail.com" target="_blank">
-                                    <i class="icon-social-google"></i>
-                                </a>
-                            </li>
-                            <li>
-                                <a class="github" href="https://github.com/PrafullJain" target="_blank">
-                                    <i class="icon-social-github"></i>
-                                </a>
-                            </li>
-                            <li>
-                                <a href="https://live.playg.app/profile/prafull#general" target="_blank" title="Playground">
-                                    <img src="https://www.playg.app/img/logo.svg" style="width: 35px;margin-top: -8px;height: 35px;border-radius: 20px;" />
-                                </a>
-                            </li>
-                            <li>
-                                <a href="https://www.forcetalks.com/prafull-jain" target="_blank" title="Forcetalks">
-                                    <img src="assets/img/gallery/forcetalks.png" style="width: 35px;margin-top: -8px;height: 35px;border-radius: 20px;" />
-                                </a>
-                            </li>
-                            <li>
-                                <a class="medium" href="https://medium.com/@prafulljaincp" target="_blank">
-                                    <img src="assets/img/gallery/medium.svg" style="width: 35px;margin-top: -8px;height: 35px;border-radius: 20px;" />
-                                </a>
-                            </li>
-                            <li>
-                                <a href="https://trailblazer.me/id/prafull2299" target="_blank" title="Trailhead Profile">
-                                    <img src="assets/img/gallery/trailhead.png" style="width: 35px;margin-top: -8px;height: 35px;border-radius: 20px;" />
-                                </a>
-                            </li>
-                            <li>
-                                <a href="https://maps.app.goo.gl/vwr2TLuRQ7nAQLB8A" target="_blank" title="Agrawal HPC Book Center">
-                                    <img src="https://cdn-icons-png.flaticon.com/512/2913/2913972.png" style="width: 35px;margin-top: -8px;height: 35px;border-radius: 20px;" />
-                                </a>
-                            </li>
-                        </ul>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </footer>
-    <!-- Footer Section End -->
-    <!-- Go to Top Link -->
-    <a href="#" class="back-to-top">
-        <i class="icon-arrow-up"></i>
-        <span style="font-size:16px;margin:6px;">Top</span>
-    </a>
-    <!-- jQuery first, then Popper.js, then Bootstrap JS -->
-    <script src="assets/js/jquery-min.js"></script>
-    <script src="assets/js/popper.min.js"></script>
-    <script src="assets/js/bootstrap.min.js"></script>
-    <script src="assets/js/jquery.mixitup.js"></script>
-    <script src="assets/js/jquery.counterup.min.js"></script>
-    <script src="assets/js/waypoints.min.js"></script>
-    <script src="assets/js/wow.js"></script>
-    <script src="assets/js/jquery.nav.js"></script>
-    <script src="assets/js/jquery.easing.min.js"></script>
-    <script src="assets/js/nivo-lightbox.js"></script>
-    <script src="assets/js/jquery.slicknav.js"></script>
-    <script src="assets/js/main.js"></script>
+        <p style="margin-top:16px"><a href="https://trailhead.salesforce.com/trailblazer-community/users/0053A00000FMVvrQAH/feed?lang=en&tab=best" target="_blank" rel="noopener">54 Best Answers on the Trailblazer Community →</a></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Projects -->
+<section id="projects">
+  <div class="wrap">
+    <div class="reveal">
+      <div class="eyebrow">Community Contributions</div>
+      <h2 class="title">Components, tools and articles</h2>
+      <p class="lead">Reusable Salesforce components and developer guides published for the community.</p>
+    </div>
+    <div class="grid3">
+      <article class="card proj reveal"><div class="thumb"><img loading="lazy" src="https://i.ibb.co/71yMFd3/Salesforce-Chat-GPT-Logo.gif" alt=""></div><div class="body"><div class="kind">LWC · Integration</div><h3>Salesforce + ChatGPT LWC</h3><p>Lightning Web Component integrating the OpenAI API inside Salesforce.</p><a class="more" href="https://www.forcetalks.com/marketplace/salesforcechat-gpt-lwc-integration/" target="_blank" rel="noopener">View component →</a></div></article>
+      <article class="card proj reveal"><div class="thumb"><img loading="lazy" src="https://cdn.forcetalks.com/wp-content/uploads/2022/01/Object-Viewer-Lightning-Web-Component-banner.png" alt=""></div><div class="body"><div class="kind">LWC</div><h3>Object Viewer</h3><p>Browse object metadata and records from a single Lightning Web Component.</p><a class="more" href="https://www.forcetalks.com/marketplace/object-viewer-lightning-web-component/" target="_blank" rel="noopener">View component →</a></div></article>
+      <article class="card proj reveal"><div class="thumb"><img loading="lazy" src="https://cdn.forcetalks.com/wp-content/uploads/2022/01/Data-Masking-Lightning-Web.png" alt=""></div><div class="body"><div class="kind">LWC · Security</div><h3>Data Masking</h3><p>Mask sensitive field values in the UI with a configurable component.</p><a class="more" href="https://www.forcetalks.com/marketplace/data-masking-lightning-web-component/" target="_blank" rel="noopener">View component →</a></div></article>
+      <article class="card proj reveal"><div class="thumb"><img loading="lazy" src="https://cdn.forcetalks.com/wp-content/uploads/2023/03/Navigator-in-LWC.png" alt=""></div><div class="body"><div class="kind">LWC</div><h3>Navigator in LWC</h3><p>Reusable navigation utility built on the Lightning Navigation service.</p><a class="more" href="https://www.forcetalks.com/marketplace/navigator-in-lightning-web-component/" target="_blank" rel="noopener">View component →</a></div></article>
+      <article class="card proj reveal"><div class="thumb"><img loading="lazy" src="https://miro.medium.com/v2/resize:fit:786/format:webp/1*Vt-flFpEl3sEcgQEdRK7SA.png" alt=""></div><div class="body"><div class="kind">Article · Apex</div><h3>Bulk Insert Custom Metadata from CSV</h3><p>Developer guide to loading Custom Metadata records in bulk.</p><a class="more" href="https://medium.com/@prafulljaincp/mass-bulk-insert-custom-meta-data-records-through-csv-salesforce-developer-guide-4c03482d8acf" target="_blank" rel="noopener">Read article →</a></div></article>
+      <article class="card proj reveal"><div class="thumb"><img loading="lazy" src="https://miro.medium.com/v2/resize:fit:1100/format:webp/1*7_i_IcqLLxUp0Lz8U3ByqA.png" alt=""></div><div class="body"><div class="kind">Article · Integration</div><h3>DocuSign eSignature in Salesforce</h3><p>Step-by-step guide to configuring the DocuSign managed package.</p><a class="more" href="https://medium.com/@prafulljaincp/docusign-e-signature-in-salesforce-the-integration-guide-b7dc9ea47e11" target="_blank" rel="noopener">Read article →</a></div></article>
+      <article class="card proj reveal"><div class="thumb"><img loading="lazy" src="assets/img/gallery/Marketing-Cloud-Custom-Profile.jpg" alt=""></div><div class="body"><div class="kind">Article · Marketing Cloud</div><h3>Custom Profile &amp; Preference Center</h3><p>Building a custom subscription center in Marketing Cloud.</p><a class="more" href="https://medium.com/@prafulljaincp/salesforce-marketing-cloud-custom-profile-and-preference-centre-35e009c83185" target="_blank" rel="noopener">Read article →</a></div></article>
+      <article class="card proj reveal"><div class="thumb"><img loading="lazy" src="https://miro.medium.com/v2/resize:fit:1100/format:webp/1*D4aMh1rM2KDgLrvvhesZdg.png" alt=""></div><div class="body"><div class="kind">Article · Aura / LWC</div><h3>Aura Inside LWC via Visualforce</h3><p>Pattern for embedding an Aura component within a Lightning Web Component.</p><a class="more" href="https://medium.com/@prafulljaincp/salesforce-lightning-component-inside-lightning-web-component-using-visualforce-page-228e54235fba" target="_blank" rel="noopener">Read article →</a></div></article>
+      <article class="card proj reveal"><div class="thumb"><img loading="lazy" src="assets/img/gallery/Drag-and-Drop.jpg" alt=""></div><div class="body"><div class="kind">Article · Maps</div><h3>Drag-and-Drop Address on a Map</h3><p>Capture address fields by dragging a pin on Google Maps in Salesforce.</p><a class="more" href="https://medium.com/@prafulljaincp/drag-and-drop-address-field-on-google-map-salesforce-help-guide-f4e2ef407290" target="_blank" rel="noopener">Read article →</a></div></article>
+    </div>
+
+    <div class="earlier reveal">
+      <h3>More work</h3>
+      <ul>
+        <li><a href="https://live.playg.app/profile/prafull#plays" target="_blank" rel="noopener">Reusable components on Playground</a></li>
+        <li><a href="https://www.forcetalks.com/marketplace/news-lightning-component/" target="_blank" rel="noopener">News Lightning Component</a></li>
+        <li><a href="https://medium.com/@prafulljaincp" target="_blank" rel="noopener">All articles on Medium</a></li>
+        <li><a href="https://github.com/PrafullJain?tab=repositories" target="_blank" rel="noopener">Earlier Java, Android and Python projects on GitHub</a></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- Contact -->
+<section id="contact" class="contact">
+  <div class="wrap reveal">
+    <div class="eyebrow" style="color:#90d0fe">Contact</div>
+    <h2 class="title">Let's work together</h2>
+    <p class="lead">Open to conversations about Salesforce development, industry cloud implementations and community collaboration.</p>
+    <div class="contact-cards">
+      <a class="cc" href="mailto:prafulljaincp@gmail.com">
+        <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 6-10 7L2 6"/></svg>
+        <span><small>Email</small>prafulljaincp@gmail.com</span>
+      </a>
+      <a class="cc" href="https://www.linkedin.com/in/prafull-j-58b278151/" target="_blank" rel="noopener">
+        <svg width="26" height="26" viewBox="0 0 24 24" fill="currentColor"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z"/></svg>
+        <span><small>LinkedIn</small>linkedin.com/in/prafull-j-58b278151</span>
+      </a>
+    </div>
+  </div>
+</section>
+
+<footer>&copy; <span id="yr">2026</span> Prafull Jain &middot; Salesforce Developer</footer>
+
+<script>
+function toggleMenu(b){var l=document.getElementById('navlinks');var o=l.classList.toggle('open');b.setAttribute('aria-expanded',o)}
+document.querySelectorAll('#navlinks a').forEach(function(a){a.addEventListener('click',function(){document.getElementById('navlinks').classList.remove('open')})});
+document.getElementById('yr').textContent=new Date().getFullYear();
+if('IntersectionObserver' in window){
+  var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{threshold:.12});
+  document.querySelectorAll('.reveal').forEach(function(el){io.observe(el)});
+}else{document.querySelectorAll('.reveal').forEach(function(el){el.classList.add('in')})}
+</script>
 </body>
 </html>
