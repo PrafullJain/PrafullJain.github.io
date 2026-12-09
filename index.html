@@ -40,6 +40,80 @@
             font-size: 22px; font-weight: 700; font-family: inherit;
         }
         .contact-links a { color: #fff; }
+
+        /* ===== Black theme ===== */
+        :root { --bg:#07080b; --bg2:#0e1016; --card:#14171f; --line:#232835; --txt:#d7dde6; --muted:#9aa4b2; --accent:#1b96ff; --accent2:#00d2ff; }
+        html, body { background: var(--bg) !important; color: var(--txt) !important; }
+        p, li, span, label, small { color: inherit; }
+        h1, h2, h3, h4, h5, h6, .section-title, .head-title, .timelin-title, .line-title { color: #fff !important; }
+        a { color: var(--accent); }
+        a:hover { color: var(--accent2); }
+        section, #resume, .section-padding, .services, .contact-form, #portfolios, #about { background: var(--bg) !important; }
+        .services { background: var(--bg2) !important; }
+        #resume { background: var(--bg2) !important; }
+
+        /* Navbar */
+        .navbar, .indigo, .scrolling-navbar, .top-nav-collapse, .mobile-menu, .slicknav_menu, .slicknav_nav { background: rgba(7,8,11,.92) !important; backdrop-filter: blur(10px); border-bottom: 1px solid var(--line); }
+        .navbar .nav-link, .navbar-brand, .slicknav_nav a { color: #e6edf5 !important; }
+        .navbar .nav-item.active .nav-link, .navbar .nav-link:hover { color: var(--accent) !important; }
+
+        /* Hero */
+        .hero-area-bg { background: radial-gradient(900px 500px at 80% 20%, rgba(27,150,255,.18), transparent 60%), radial-gradient(700px 400px at 10% 90%, rgba(0,210,255,.10), transparent 60%), var(--bg) !important; }
+        .hero-area-bg .overlay { background: transparent !important; }
+        .hero-area-bg .contents p, .hero-area-bg .script-font { color: #c3ccd8 !important; }
+        .head-title { background: linear-gradient(90deg, #fff, #8fd0ff); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; }
+
+        /* 3D photo */
+        .photo-3d-wrap { perspective: 1200px; display: flex; justify-content: center; margin: 26px auto 30px; }
+        .photo-3d { position: relative; width: min(320px, 72vw); aspect-ratio: 900/1147; transform-style: preserve-3d; transform: rotateY(-14deg) rotateX(6deg); transition: transform .15s ease-out; animation: float3d 6s ease-in-out infinite; }
+        .photo-3d.tilting { animation: none; }
+        .photo-3d::before { content: ""; position: absolute; inset: -10px; border-radius: 28px; background: conic-gradient(from 180deg, #1b96ff, #00d2ff, #7526e3, #1b96ff); filter: blur(2px); transform: translateZ(-40px); opacity: .9; }
+        .photo-3d::after { content: ""; position: absolute; inset: 8% -6% -10% -6%; border-radius: 40px; background: rgba(27,150,255,.35); filter: blur(50px); transform: translateZ(-90px); }
+        .photo-3d img { position: relative; width: 100%; height: 100%; object-fit: cover; border-radius: 22px; transform: translateZ(30px); box-shadow: 0 30px 60px rgba(0,0,0,.65), 0 0 0 1px rgba(255,255,255,.08); }
+        .photo-3d .shine { position: absolute; inset: 0; border-radius: 22px; transform: translateZ(31px); pointer-events: none; background: linear-gradient(115deg, rgba(255,255,255,.22) 0%, rgba(255,255,255,0) 40%); mix-blend-mode: screen; }
+        .photo-3d .chip3d { position: absolute; transform: translateZ(80px); background: rgba(14,16,22,.85); border: 1px solid rgba(27,150,255,.5); color: #fff; padding: 8px 14px; border-radius: 12px; font-size: 13px; font-weight: 700; white-space: nowrap; box-shadow: 0 10px 30px rgba(0,0,0,.5); backdrop-filter: blur(6px); }
+        .photo-3d .chip3d.c1 { left: -18%; bottom: 14%; }
+        .photo-3d .chip3d.c2 { right: -16%; top: 10%; }
+        .photo-3d .chip3d span { color: var(--accent2); }
+        @keyframes float3d { 0%,100% { transform: rotateY(-14deg) rotateX(6deg) translateY(0); } 50% { transform: rotateY(-8deg) rotateX(3deg) translateY(-10px); } }
+        .about-3d .photo-3d { width: min(380px, 80vw); transform: rotateY(12deg) rotateX(4deg); animation-name: float3dR; }
+        @keyframes float3dR { 0%,100% { transform: rotateY(12deg) rotateX(4deg) translateY(0); } 50% { transform: rotateY(6deg) rotateX(2deg) translateY(-10px); } }
+        @media (prefers-reduced-motion: reduce) { .photo-3d { animation: none; } }
+
+        /* Cards & sections */
+        .services-item, .portfolio-item, .content-text, .footer-right-area, .profile-wrapper .about-profile { background: var(--card) !important; border: 1px solid var(--line) !important; box-shadow: 0 10px 30px rgba(0,0,0,.4) !important; color: var(--txt) !important; border-radius: 14px; }
+        .services-item:hover { border-color: rgba(27,150,255,.55) !important; box-shadow: 0 0 0 1px rgba(27,150,255,.35), 0 18px 40px rgba(27,150,255,.12) !important; }
+        .services-item .icon i { color: var(--accent) !important; }
+        .services-content p, .line-text, .content-text span, .profile-wrapper p { color: var(--muted) !important; }
+        .about-intro { color: #c3ccd8 !important; font-weight: 500 !important; }
+        .admin-profile li { border-color: var(--line) !important; }
+        .pro-title { color: #fff !important; }
+        .pro-detail, .pro-detail a { color: var(--muted) !important; }
+        .timeline li:before, .timeline:before { background: var(--line) !important; border-color: var(--line) !important; }
+        .timeline i { background: var(--accent) !important; color: #fff !important; border-color: var(--bg) !important; }
+        .content-text span { color: var(--accent2) !important; }
+
+        /* Buttons */
+        .btn-common, .controls .filter { background: var(--accent) !important; border-color: var(--accent) !important; color: #fff !important; }
+        .btn-common:hover, .controls .filter:hover, .controls .filter.active { background: #0176d3 !important; box-shadow: 0 8px 24px rgba(27,150,255,.35); }
+        .btn-danger { background: transparent !important; border: 2px solid var(--accent2) !important; color: var(--accent2) !important; }
+        .btn-danger:hover { background: var(--accent2) !important; color: #000 !important; }
+
+        /* Social icons */
+        .social-icon li a { background: var(--card) !important; border: 1px solid var(--line) !important; color: #fff !important; }
+        .social-icon li a:hover { background: var(--accent) !important; }
+        .social-icon li a i { color: #fff !important; }
+
+        /* Contact & footer */
+        .single-contact p, .single-contact a { color: var(--txt) !important; }
+        .contact-icon { background: var(--accent) !important; color: #fff !important; }
+        .footer-area { background: #000 !important; border-top: 1px solid var(--line); }
+        .footer-area p { color: var(--muted) !important; }
+        .back-to-top { background: var(--accent) !important; color: #fff !important; }
+        .back-to-top span, .back-to-top i { color: #fff !important; }
+        .cert-text-badge { border-color: #232835; }
+        .trailhead-stats span { color: #3ddc97; }
+        .trailhead-stats label { color: var(--muted) !important; }
     </style>
 </head>
 
@@ -104,7 +178,14 @@
                         <div class="contents">
                             <h5 class="script-font wow fadeInUp" data-wow-delay="0.2s">Hi, I'm</h5>
                             <h2 class="head-title wow fadeInUp" data-wow-delay="0.4s">Prafull Jain</h2>
-                            <img src="assets/img/about/about.jpg" class="script-title wow fadeInUp" data-wow-delay="0.6s" id="logo" alt="Prafull Jain">
+                            <div class="photo-3d-wrap wow fadeInUp" data-wow-delay="0.6s">
+                                <div class="photo-3d" data-tilt>
+                                    <img src="assets/img/about/profile.jpg" alt="Prafull Jain">
+                                    <div class="shine"></div>
+                                    <div class="chip3d c1"><span>12x</span> Salesforce Certified</div>
+                                    <div class="chip3d c2"><span>&#9733;</span> Agentblazer Legend '26</div>
+                                </div>
+                            </div>
                             <p class="script-font wow fadeInUp" data-wow-delay="0.8s">Senior Salesforce Developer at Cloud for Good
                                 <br />
                                 <br /> 12x Salesforce Certified (Administrator, Platform Developer I &amp; II, Platform App Builder, Associate, Data Architect, Sharing and Visibility Designer, AI Associate, Agentforce Specialist, Education Cloud Consultant &amp; Slack Consultant)
@@ -124,6 +205,11 @@
                                         <i class="icon-envelope"></i>
                                     </a>
                                 </li>
+                                <li>
+                                    <a class="trailhead" href="https://www.salesforce.com/trailblazer/prafull2299" target="_blank" rel="noopener" title="Trailblazer Profile">
+                                        <img src="assets/img/gallery/trailhead.png" alt="Trailblazer Profile" style="width: 35px;margin-top: -8px;height: 35px;border-radius: 20px;" />
+                                    </a>
+                                </li>
                             </ul>
                         </div>
                     </div>
@@ -138,14 +224,18 @@
         <div class="container">
             <div class="row">
                 <div class="col-lg-6 col-md-6 col-sm-12 col-xs-12">
-                    <div class="img-thumb wow fadeInLeft" data-wow-delay="0.3s">
-                        <img class="img-fluid" src="assets/img/about/about.jpg" style="border-radius:30%" alt="Prafull Jain">
+                    <div class="photo-3d-wrap about-3d wow fadeInLeft" data-wow-delay="0.3s">
+                        <div class="photo-3d" data-tilt>
+                            <img src="assets/img/about/profile.jpg" alt="Prafull Jain">
+                            <div class="shine"></div>
+                            <div class="chip3d c1"><span>7+</span> Years on Salesforce</div>
+                        </div>
                     </div>
                 </div>
                 <div class="col-lg-6 col-md-6 col-sm-12 col-xs-12">
                     <div class="profile-wrapper wow fadeInRight" data-wow-delay="0.3s">
                         <h3>Hi, I'm Prafull Jain</h3>
-                        <p style="font-weight: bold;color: #660707;">
+                        <p class="about-intro">
                             I am a Senior Salesforce Developer with over 7 years of experience in CRM software development, covering both SaaS and PaaS solutions. I have contributed to 12+ implementations across Education, Financial Services, Public Sector, Healthcare, Automotive, Real Estate, Marketing and Non-Profit organizations.
                             <br/>
                             <br/> My expertise spans Sales, Service, Experience and Marketing Cloud, as well as industry solutions including Education Cloud, Financial Services Cloud, Public Sector Solutions and OmniStudio (Vlocity). I work across both declarative and programmatic development: Flows, Dynamic Forms, Apex, Batch and Queueable Apex, Lightning Web Components and REST integrations, supported by CI/CD with Copado, Flosum, Git and SFDX.
@@ -224,12 +314,12 @@
                                 <img width="30%" height="30%" src="https://arizent.brightspotcdn.com/9b/3f/50f6b3484cec95b98839ad15972d/salesforce-and-vlocity.png" alt="Salesforce Industries" />
                             </a>
                             <a href='https://www.salesforce.com/trailblazer/prafull2299' target="_blank" title="Trailhead Profile">
-                                <div style="margin: 20px;text-align: center;font-size: 40px;color: green;font-weight: bold;font-family: math;">
+                                <div style="margin: 20px;text-align: center;font-size: 40px;color: #3ddc97;font-weight: bold;">
                                     <center style="display: inline-flex;">
-                                        <span>999<br/><label style="color: rgb(89,89,89);font-size: 20px;font-weight: 500;">Badges</label></span>
-                                        <span style="margin-left: 1rem;">513,575<br/><label style="color: rgb(89,89,89);font-size: 20px;font-weight: 500;">Points</label></span>
-                                        <span style="margin-left: 1rem;">112<br/><label style="color: rgb(89,89,89);font-size: 20px;font-weight: 500;">Trails</label></span>
-                                        <span style="margin-left: 1rem;">63<br/><label style="color: rgb(89,89,89);font-size: 20px;font-weight: 500;">Superbadges</label></span>
+                                        <span>999<br/><label style="color: #9aa4b2;font-size: 20px;font-weight: 500;">Badges</label></span>
+                                        <span style="margin-left: 1rem;">513,575<br/><label style="color: #9aa4b2;font-size: 20px;font-weight: 500;">Points</label></span>
+                                        <span style="margin-left: 1rem;">112<br/><label style="color: #9aa4b2;font-size: 20px;font-weight: 500;">Trails</label></span>
+                                        <span style="margin-left: 1rem;">63<br/><label style="color: #9aa4b2;font-size: 20px;font-weight: 500;">Superbadges</label></span>
                                     </center>
                                     <br/>
                                     <span class="agentblazer">Agentblazer Legend '26</span>
@@ -1047,6 +1137,11 @@
                                     <i class="icon-envelope"></i>
                                 </a>
                             </li>
+                            <li>
+                                <a class="trailhead" href="https://www.salesforce.com/trailblazer/prafull2299" target="_blank" rel="noopener" title="Trailblazer Profile">
+                                    <img src="assets/img/gallery/trailhead.png" alt="Trailblazer Profile" style="width: 35px;margin-top: -8px;height: 35px;border-radius: 20px;" />
+                                </a>
+                            </li>
                         </ul>
                         <p>&copy; 2026 Prafull Jain &middot; Senior Salesforce Developer</p>
                     </div>
@@ -1073,5 +1168,27 @@
     <script src="assets/js/nivo-lightbox.js"></script>
     <script src="assets/js/jquery.slicknav.js"></script>
     <script src="assets/js/main.js"></script>
+    <script>
+        (function () {
+            if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+            document.querySelectorAll('[data-tilt]').forEach(function (card) {
+                var base = card.closest('.about-3d') ? 12 : -14;
+                card.addEventListener('mousemove', function (e) {
+                    var r = card.getBoundingClientRect();
+                    var x = (e.clientX - r.left) / r.width - 0.5, y = (e.clientY - r.top) / r.height - 0.5;
+                    card.classList.add('tilting');
+                    card.style.transform = 'rotateY(' + (x * 28) + 'deg) rotateX(' + (-y * 22) + 'deg)';
+                    var sh = card.querySelector('.shine');
+                    if (sh) sh.style.background = 'radial-gradient(circle at ' + ((x + .5) * 100) + '% ' + ((y + .5) * 100) + '%, rgba(255,255,255,.28), rgba(255,255,255,0) 55%)';
+                });
+                card.addEventListener('mouseleave', function () {
+                    card.classList.remove('tilting');
+                    card.style.transform = '';
+                    var sh = card.querySelector('.shine');
+                    if (sh) sh.style.background = '';
+                });
+            });
+        })();
+    </script>
 </body>
 </html>
