@@ -1,0 +1,7 @@
+User-agent: *
+Allow: /
+Disallow: /*.pdf$
+Disallow: /*.apk$
+Disallow: /Android%20Application/
+
+Sitemap: https://prafulljain.github.io/sitemap.xml
